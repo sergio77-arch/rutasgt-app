@@ -1,0 +1,8 @@
+{
+  "appId": "com.coinosa.rutas",
+  "appName": "RUTASGT",
+  "webDir": "www",
+  "plugins": {
+    "BackgroundGeolocation": {}
+  }
+}

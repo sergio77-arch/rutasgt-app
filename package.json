@@ -1,0 +1,14 @@
+{
+  "name": "rutas-sol-del-norte",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App de rutas y pedidos - Surtidora Sol del Norte (COINOSA)",
+  "devDependencies": {
+    "@capacitor/cli": "^5.7.8"
+  },
+  "dependencies": {
+    "@capacitor/android": "^5.7.8",
+    "@capacitor/core": "^5.7.8",
+    "@capacitor-community/background-geolocation": "^1.2.19"
+  }
+}

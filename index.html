@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F59E0B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="RUTASGT">
+<link rel="manifest" id="mf">
+<link rel="apple-touch-icon" id="appicon">
+<title>RUTASGT</title>
+<script>
+(function(){
+  try{ var vp=document.querySelector('meta[name="viewport"]'); if(vp) vp.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover'); }catch(e){}
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#F59E0B"/><g fill="#fff"><circle cx="256" cy="196" r="60"/><g stroke="#fff" stroke-width="18" stroke-linecap="round"><line x1="256" y1="80" x2="256" y2="108"/><line x1="256" y1="284" x2="256" y2="312"/><line x1="140" y1="196" x2="168" y2="196"/><line x1="344" y1="196" x2="372" y2="196"/><line x1="174" y1="114" x2="194" y2="134"/><line x1="318" y1="258" x2="338" y2="278"/><line x1="338" y1="114" x2="318" y2="134"/><line x1="194" y1="258" x2="174" y2="278"/></g><text x="256" y="420" font-family="Arial,sans-serif" font-size="78" font-weight="bold" text-anchor="middle">RUTASGT</text></g></svg>';
+  var icon="data:image/svg+xml,"+encodeURIComponent(svg);
+  var mf={name:"RUTASGT",short_name:"RUTASGT",start_url:".",scope:".",display:"standalone",background_color:"#F59E0B",theme_color:"#F59E0B",icons:[{src:icon,sizes:"512x512",type:"image/svg+xml",purpose:"any maskable"}]};
+  var l=document.getElementById('mf'); if(l) l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(mf));
+  var a=document.getElementById('appicon'); if(a) a.href=icon;
+  function fixvp(){ try{ var v=document.querySelector('meta[name="viewport"]'); if(v) v.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover'); }catch(e){} }
+  window.addEventListener('load',fixvp); window.addEventListener('resize',fixvp); setTimeout(fixvp,300); setTimeout(fixvp,1200);
+})();
+</script>
+<style>
+  :root{
+    --sol:#F59E0B; --sol-osc:#D97706; --sol-claro:#FEF3C7;
+    --verde:#16A34A; --verde-osc:#15803D;
+    --rojo:#DC2626; --azul:#2563EB;
+    --tinta:#1F2937; --gris:#6B7280; --gris-claro:#9CA3AF;
+    --linea:#E5E7EB; --fondo:#F3F4F6; --tarjeta:#FFFFFF;
+    --sombra:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+    --sombra-g:0 4px 12px rgba(0,0,0,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body{height:100%;width:100%;max-width:100%;overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--fondo); color:var(--tinta);
+    line-height:1.4; -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  #app{max-width:560px;margin:0 auto;min-height:100%;background:var(--fondo);position:relative}
+
+  header{
+    background:linear-gradient(135deg,var(--sol),var(--sol-osc));
+    color:#fff; padding:16px 18px; padding-top:calc(16px + env(safe-area-inset-top));
+    display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;
+    box-shadow:var(--sombra-g);
+  }
+  header .sol{font-size:26px;line-height:1}
+  header h1{font-size:17px;font-weight:700;letter-spacing:.2px}
+  header .sub{font-size:12px;opacity:.9;font-weight:500}
+  header .volver{
+    background:rgba(255,255,255,.2);border:none;color:#fff;font-size:20px;
+    width:38px;height:38px;border-radius:12px;cursor:pointer;display:none;
+    align-items:center;justify-content:center;flex-shrink:0;
+  }
+  header .volver.ver{display:flex}
+
+  main{padding:16px 14px 92px}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;
+    cursor:pointer;color:#fff;background:var(--sol);transition:transform .08s,filter .15s;
+    font-family:inherit;text-decoration:none;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.grande{padding:20px;font-size:18px}
+  .btn.verde{background:var(--verde)}
+  .btn.azul{background:var(--azul)}
+  .btn.rojo{background:var(--rojo)}
+  .btn.gris{background:#fff;color:var(--tinta);border:1.5px solid var(--linea);box-shadow:var(--sombra)}
+  .btn.osc{background:var(--tinta)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-fila{display:flex;gap:10px;margin-top:10px}
+  .btn-fila .btn{flex:1}
+
+  .tarjeta{background:var(--tarjeta);border-radius:16px;padding:16px;box-shadow:var(--sombra);margin-bottom:12px}
+  .tarjeta.toca{cursor:pointer;transition:transform .08s}
+  .tarjeta.toca:active{transform:scale(.985)}
+
+  .seccion-tit{font-size:13px;font-weight:700;color:var(--gris);text-transform:uppercase;
+    letter-spacing:.5px;margin:22px 4px 10px}
+  .seccion-tit:first-child{margin-top:4px}
+
+  .vacio{text-align:center;color:var(--gris-claro);padding:34px 16px;font-size:14px}
+  .vacio .ic{font-size:42px;display:block;margin-bottom:8px;opacity:.5}
+
+  .activa-card{
+    background:linear-gradient(135deg,var(--verde),var(--verde-osc));color:#fff;
+    border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:var(--sombra-g);
+  }
+  .activa-card .pulso{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;opacity:.95}
+  .activa-card .dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:late 1.3s infinite}
+  @keyframes late{0%,100%{opacity:1}50%{opacity:.3}}
+  .activa-card h2{font-size:20px;margin:8px 0 2px}
+  .activa-card .det{font-size:13px;opacity:.92;margin-bottom:14px}
+
+  .fila{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--linea)}
+  .fila:last-child{border-bottom:none}
+  .fila .num{width:30px;height:30px;border-radius:10px;background:var(--sol-claro);color:var(--sol-osc);
+    font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .fila .cuerpo{flex:1;min-width:0}
+  .fila .cuerpo .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fila .cuerpo .s{font-size:12.5px;color:var(--gris);margin-top:2px}
+  .fila .lado{text-align:right;flex-shrink:0}
+  .fila .lado .hora{font-size:13px;font-weight:700;color:var(--tinta)}
+  .fila .lado .cant{font-size:12px;color:var(--sol-osc);font-weight:700;margin-top:2px}
+  .fila .chev{color:var(--gris-claro);font-size:20px;flex-shrink:0}
+
+  .campo{margin-bottom:14px}
+  .campo label{display:block;font-size:13px;font-weight:600;color:var(--gris);margin-bottom:6px}
+  .campo label .req{color:var(--rojo)}
+  .campo input,.campo textarea,.campo select{
+    width:100%;border:1.5px solid var(--linea);border-radius:12px;padding:14px;
+    font-size:16px;font-family:inherit;background:#fff;color:var(--tinta);
+  }
+  .campo input:focus,.campo textarea:focus{outline:none;border-color:var(--sol)}
+  .campo textarea{resize:vertical;min-height:62px}
+
+  .caja-tienda{background:var(--sol-claro);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+  .caja-tienda .n{font-weight:800;font-size:17px;color:var(--sol-osc)}
+  .caja-tienda .d{font-size:13px;color:var(--sol-osc);opacity:.85;margin-top:3px}
+  .caja-tienda .badge{display:inline-block;background:var(--sol-osc);color:#fff;font-size:11px;
+    font-weight:700;padding:3px 8px;border-radius:20px;margin-top:8px}
+
+  .busca{position:relative;margin-bottom:12px}
+  .busca input{width:100%;border:1.5px solid var(--linea);border-radius:12px;padding:14px 14px 14px 42px;
+    font-size:16px;font-family:inherit;background:#fff}
+  .busca input:focus{outline:none;border-color:var(--sol)}
+  .busca .lupa{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gris-claro);font-size:18px}
+  .opc-tienda{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1.5px solid var(--linea);
+    border-radius:12px;margin-bottom:8px;cursor:pointer;transition:border-color .12s}
+  .opc-tienda:active{border-color:var(--sol)}
+  .opc-tienda .ic{font-size:22px}
+  .opc-tienda .cuerpo .t{font-weight:700;font-size:15px}
+  .opc-tienda .cuerpo .s{font-size:12.5px;color:var(--gris);margin-top:1px}
+  .opc-nueva{border-style:dashed;border-color:var(--sol);color:var(--sol-osc);justify-content:center;font-weight:700}
+
+  .nums{display:flex;gap:10px;margin-bottom:14px}
+  .nums .n{flex:1;background:var(--tarjeta);border-radius:14px;padding:14px 8px;text-align:center;box-shadow:var(--sombra)}
+  .nums .n .v{font-size:22px;font-weight:800;color:var(--sol-osc)}
+  .nums .n .l{font-size:11px;color:var(--gris);font-weight:600;margin-top:2px;text-transform:uppercase;letter-spacing:.3px}
+
+  .link-mapa{color:var(--azul);font-size:12.5px;font-weight:600;text-decoration:none}
+  .tel-link{color:var(--verde-osc);font-weight:600;text-decoration:none}
+
+  /* Medallas de progreso mensual */
+  .meta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;
+    padding:4px 10px;border-radius:20px}
+  .meta.ok{background:#DCFCE7;color:var(--verde-osc)}
+  .meta.med{background:var(--sol-claro);color:var(--sol-osc)}
+  .meta.cero{background:#F3F4F6;color:var(--gris-claro)}
+
+  /* Selector de mes */
+  .mes-sel{display:flex;align-items:center;justify-content:space-between;background:var(--tarjeta);
+    border-radius:14px;padding:8px 10px;box-shadow:var(--sombra);margin-bottom:14px}
+  .mes-sel button{background:var(--sol-claro);border:none;color:var(--sol-osc);width:40px;height:40px;
+    border-radius:12px;font-size:20px;font-weight:800;cursor:pointer}
+  .mes-sel .mtit{font-size:15px;font-weight:800;text-transform:capitalize}
+
+  /* Mapa recorrido */
+  .mapa-caja{background:#EEF2F7;border-radius:16px;padding:10px;margin-bottom:10px;position:relative;overflow:hidden}
+  .mapa-caja svg{width:100%;height:auto;display:block;border-radius:10px;background:#F8FAFC}
+  .vueltas{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;margin-bottom:10px;font-size:13.5px;font-weight:600}
+  .vueltas.directa{background:#DCFCE7;color:var(--verde-osc)}
+  .vueltas.algo{background:var(--sol-claro);color:var(--sol-osc)}
+  .vueltas.mucho{background:#FEE2E2;color:var(--rojo)}
+  .vueltas .big{font-size:20px}
+
+  .mini-hist{padding:11px 4px;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between;align-items:center}
+  .mini-hist:last-child{border-bottom:none}
+  .mini-hist .f{font-size:14px;font-weight:600}
+  .mini-hist .f .d2{font-size:12px;color:var(--gris);font-weight:500}
+  .mini-hist .c{font-size:15px;font-weight:800;color:var(--sol-osc)}
+  .mes-grupo{font-size:12px;font-weight:800;color:var(--gris);text-transform:capitalize;
+    background:var(--fondo);padding:6px 10px;border-radius:8px;margin:10px 0 2px}
+
+  nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;
+    background:#fff;border-top:1px solid var(--linea);display:flex;z-index:40;
+    padding-bottom:env(safe-area-inset-bottom)}
+  nav button{flex:1;background:none;border:none;padding:10px 2px 9px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--gris-claro);font-family:inherit}
+  nav button .ic{font-size:20px}
+  nav button .tx{font-size:10.5px;font-weight:600}
+  nav button.on{color:var(--sol-osc)}
+
+  .hoja-fondo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:none;align-items:flex-end}
+  .hoja-fondo.ver{display:flex}
+  .hoja{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;
+    max-height:92vh;overflow-y:auto;padding:8px 18px calc(24px + env(safe-area-inset-bottom));
+    animation:sube .25s ease}
+  @keyframes sube{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .hoja .agarre{width:40px;height:4px;background:var(--linea);border-radius:4px;margin:8px auto 14px}
+  .hoja h3{font-size:19px;margin-bottom:4px}
+  .hoja .psub{font-size:13px;color:var(--gris);margin-bottom:18px}
+
+  .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--tinta);color:#fff;padding:12px 20px;border-radius:30px;font-size:14px;font-weight:600;
+    z-index:200;opacity:0;transition:.25s;pointer-events:none;box-shadow:var(--sombra-g);max-width:92%;text-align:center}
+  .toast.ver{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .gps-chip{display:flex;align-items:center;gap:7px;background:#ECFDF5;color:var(--verde-osc);
+    font-size:12px;font-weight:600;padding:9px 12px;border-radius:12px;margin-bottom:12px}
+  .gps-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--verde);animation:late 1.3s infinite}
+  .gps-chip.off{background:#FEF2F2;color:var(--rojo)}
+  .gps-chip.off .dot{background:var(--rojo);animation:none}
+
+  .pie{text-align:center;font-size:11.5px;color:var(--gris-claro);margin-top:24px;padding:0 10px}
+
+  #printArea{display:none}
+  @media print{
+    body{background:#fff}
+    #app, nav, .hoja-fondo, .toast{display:none !important}
+    #printArea{display:block !important}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <button class="volver" id="btnVolver" onclick="volver()">‹</button>
+    <span class="sol">☀️</span>
+    <div>
+      <h1 id="hdrEmpresa">RutasGT</h1>
+      <div class="sub">Control de rutas y pedidos</div>
+    </div>
+  </header>
+  <main id="main"></main>
+  <nav id="nav">
+    <button data-vista="inicio" class="on" onclick="irNav('inicio')"><span class="ic">🏠</span><span class="tx">Inicio</span></button>
+    <button data-vista="tiendas" onclick="irNav('tiendas')"><span class="ic">🏪</span><span class="tx">Tiendas</span></button>
+    <button data-vista="mes" onclick="irNav('mes')"><span class="ic">📅</span><span class="tx">Mes</span></button>
+    <button data-vista="monitoreo" id="navMon" style="display:none" onclick="irNav('monitoreo')"><span class="ic">📡</span><span class="tx">Monitoreo</span></button>
+    <button data-vista="respaldo" onclick="irNav('respaldo')"><span class="ic">💾</span><span class="tx">Respaldo</span></button>
+  </nav>
+</div>
+
+<div class="hoja-fondo" id="hojaFondo" onclick="if(event.target===this)cerrarHoja()">
+  <div class="hoja" id="hoja"></div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+
+/* ===================== Almacenamiento (local, sin internet) ===================== */
+const DB = {
+  _leer(k, def){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } },
+  _grabar(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ toast('⚠️ No se pudo guardar'); return false; } },
+  tiendas(){ return this._leer('ssn_tiendas', {}); },
+  guardarTiendas(t){ return this._grabar('ssn_tiendas', t); },
+  rutas(){ return this._leer('ssn_rutas', []); },
+  guardarRutas(r){ return this._grabar('ssn_rutas', r); },
+  rutaActiva(){ return this._leer('ssn_activa', null); },
+  guardarActiva(id){ return this._grabar('ssn_activa', id); },
+};
+
+/* ===================== Utilidades ===================== */
+function id(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function ahora(){ return new Date().toISOString(); }
+function hhmm(iso){ if(!iso) return '--:--'; return new Date(iso).toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit'}); }
+function fechaLarga(iso){ return new Date(iso).toLocaleDateString('es-GT',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
+function fechaCorta(iso){ return new Date(iso).toLocaleDateString('es-GT',{day:'2-digit',month:'short',year:'numeric'}); }
+function diaMes(iso){ return new Date(iso).toLocaleDateString('es-GT',{weekday:'short',day:'2-digit',month:'short'}); }
+function claveMes(iso){ const d=new Date(iso); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function nombreMes(clave){ const [a,m]=clave.split('-'); const d=new Date(+a,+m-1,1);
+  return d.toLocaleDateString('es-GT',{month:'long',year:'numeric'}); }
+function mesHoy(){ return claveMes(ahora()); }
+function duracion(ini,fin){ if(!ini) return '—'; const a=new Date(ini), b=fin?new Date(fin):new Date();
+  let m=Math.max(0,Math.round((b-a)/60000)); const h=Math.floor(m/60); m=m%60; return h>0?`${h} h ${m} min`:`${m} min`; }
+function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function telLimpio(t){ return (t||'').replace(/[^0-9+]/g,''); }
+function distM(a,b){ // haversine metros
+  const R=6371000, rad=Math.PI/180;
+  const dLat=(b.lat-a.lat)*rad, dLng=(b.lng-a.lng)*rad;
+  const la1=a.lat*rad, la2=b.lat*rad;
+  const h=Math.sin(dLat/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function fmtDist(m){ return m>=1000? (m/1000).toFixed(m>=10000?0:1)+' km' : Math.round(m)+' m'; }
+
+const META_VISITAS = 3; // meta de visitas por tienda al mes
+const APP_VERSION = '3.2';          // número de versión (sube con cada mejora)
+const APP_FECHA   = '13 dic 2026';  // fecha de la última mejora
+
+function nombreEmpresa(){ const e=(typeof miEmpresaNombre!=='undefined'?miEmpresaNombre:'')||''; return e.trim() || (DB._leer('ssn_empresa','')||'').trim() || 'RutasGT'; }
+function aplicarEmpresa(){ const el=document.getElementById('hdrEmpresa'); if(el) el.textContent=nombreEmpresa(); }
+function guardarEmpresa(){ DB._grabar('ssn_empresa',(document.getElementById('cfgEmpresa').value||'').trim()); aplicarEmpresa(); toast('✅ Nombre guardado'); render(); }
+
+let toastT;
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('ver');
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('ver'),2400); }
+
+/* ===================== Navegación ===================== */
+let vista='inicio', ctx={}, pila=[], mesSel=mesHoy();
+
+function render(){
+  aplicarEmpresa();
+  const nm=document.getElementById('navMon'); if(nm) nm.style.display=esMonitor()?'flex':'none';
+  document.getElementById('btnVolver').classList.toggle('ver', pila.length>0);
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on', x.dataset.vista===vista));
+  const m=document.getElementById('main');
+  const vf={inicio:vInicio,ruta:vRuta,tiendas:vTiendas,tiendaDet:vTiendaDet,mes:vMes,respaldo:vRespaldo,detalle:vDetalle,monitoreo:vMonitoreo,monDet:vMonDet,usuarios:vUsuarios}[vista];
+  m.innerHTML = vf?vf():'';
+  window.scrollTo(0,0);
+}
+function ir(v,c={},apilar=true){ if(apilar) pila.push({vista,ctx}); vista=v; ctx=c; render(); }
+function irNav(v){ pila=[]; vista=v; ctx={}; render(); }
+function volver(){ const p=pila.pop(); if(p){ vista=p.vista; ctx=p.ctx; render(); } else irNav('inicio'); }
+
+/* ===================== Historial agregado por tienda ===================== */
+function historialTienda(tid){ // todas las visitas de una tienda en todas las rutas
+  const vis=[];
+  DB.rutas().forEach(r=>r.visitas.forEach(v=>{ if(v.tiendaId===tid)
+    vis.push({hora:v.hora, cantidad:Number(v.cantidad)||0, nota:v.nota, rutaId:r.id, rutaNombre:r.nombre}); }));
+  vis.sort((a,b)=>new Date(b.hora)-new Date(a.hora));
+  return vis;
+}
+function resumenMes(clave){ // por tienda: {tienda, nVisitas, total, ultima}
+  const tiendas=DB.tiendas(); const mapa={};
+  Object.values(tiendas).forEach(t=>{ mapa[t.id]={tienda:t,nVisitas:0,total:0,ultima:null}; });
+  DB.rutas().forEach(r=>r.visitas.forEach(v=>{
+    if(claveMes(v.hora)!==clave) return;
+    if(!mapa[v.tiendaId]) mapa[v.tiendaId]={tienda:{id:v.tiendaId,nombre:v.nombreTienda},nVisitas:0,total:0,ultima:null};
+    const e=mapa[v.tiendaId]; e.nVisitas++; e.total+=Number(v.cantidad)||0;
+    if(!e.ultima||new Date(v.hora)>new Date(e.ultima)) e.ultima=v.hora;
+  }));
+  return Object.values(mapa);
+}
+function medalla(n){ const cls=n>=META_VISITAS?'ok':(n>0?'med':'cero');
+  return `<span class="meta ${cls}">${n>=META_VISITAS?'✓ ':''}${n}/${META_VISITAS}</span>`; }
+
+/* ===================== VISTA: Inicio ===================== */
+function vInicio(){
+  const activa=DB.rutas().find(r=>r.id===DB.rutaActiva());
+  let h='';
+  if(activa){
+    const n=activa.visitas.length;
+    h+=`<div class="activa-card" onclick="ir('ruta')">
+      <div class="pulso"><span class="dot"></span> RUTA EN CURSO</div>
+      <h2>${esc(activa.nombre||'Ruta de hoy')}</h2>
+      <div class="det">Inició ${hhmm(activa.inicio)} · ${n} tienda${n===1?'':'s'} · ${duracion(activa.inicio)}</div>
+      <button class="btn" style="background:rgba(255,255,255,.22)" onclick="event.stopPropagation();ir('ruta')">Continuar ruta ›</button>
+    </div>`;
+  } else {
+    h+=`<button class="btn verde grande" onclick="iniciarRuta()">▶️ &nbsp;Iniciar ruta nueva</button>
+      <div style="text-align:center;font-size:12.5px;color:var(--gris);margin:8px 2px 0">
+      Puede arrancar desde cualquier lado y dar check-in en la primera tienda.</div>`;
+  }
+
+  // progreso del mes
+  const rm=resumenMes(mesHoy());
+  const visitadas=rm.filter(e=>e.nVisitas>0).length;
+  const completas=rm.filter(e=>e.nVisitas>=META_VISITAS).length;
+  const pend=rm.filter(e=>e.nVisitas>0&&e.nVisitas<META_VISITAS).length;
+  if(rm.length){
+    h+=`<div class="tarjeta toca" onclick="irNav('mes')" style="margin-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:800;font-size:15px">📅 Este mes</div>
+        <div style="font-size:12.5px;color:var(--gris);margin-top:2px;text-transform:capitalize">${nombreMes(mesHoy())}</div></div>
+        <span class="chev" style="font-size:22px;color:var(--gris-claro)">›</span>
+      </div>
+      <div class="nums" style="margin-top:12px;margin-bottom:0">
+        <div class="n"><div class="v">${visitadas}</div><div class="l">Visitadas</div></div>
+        <div class="n"><div class="v" style="color:var(--verde)">${completas}</div><div class="l">Con 3 visitas</div></div>
+        <div class="n"><div class="v" style="color:var(--sol-osc)">${pend}</div><div class="l">Les falta</div></div>
+      </div></div>`;
+  }
+
+  const term=DB.rutas().filter(r=>r.fin).sort((a,b)=>new Date(b.inicio)-new Date(a.inicio)).slice(0,8);
+  h+=`<div class="seccion-tit">Rutas recientes</div>`;
+  if(!term.length){
+    h+=`<div class="tarjeta vacio"><span class="ic">🛣️</span>Todavía no hay rutas terminadas.</div>`;
+  } else {
+    h+=`<div class="tarjeta" style="padding:4px 14px">`;
+    term.forEach(r=>{ const tot=r.visitas.reduce((s,v)=>s+(Number(v.cantidad)||0),0);
+      h+=`<div class="fila toca" onclick="ir('detalle',{rutaId:'${r.id}'})">
+        <div class="num">🛣️</div>
+        <div class="cuerpo"><div class="t">${esc(r.nombre||'Ruta')}</div>
+          <div class="s">${fechaCorta(r.inicio)} · ${r.visitas.length} tiendas</div></div>
+        <div class="lado"><div class="hora">Q ${Math.round(tot)}</div>
+          <div class="cant">${hhmm(r.inicio)}–${hhmm(r.fin)}</div></div>
+        <span class="chev">›</span></div>`; });
+    h+=`</div>`;
+  }
+  h+=`<div class="pie">RutasGT · Versión ${APP_VERSION} · ${APP_FECHA}<br>Los datos se guardan en este teléfono.</div>`;
+  return h;
+}
+
+/* ===================== VISTA: Ruta activa ===================== */
+function vRuta(){
+  const r=DB.rutas().find(x=>x.id===DB.rutaActiva());
+  if(!r){ setTimeout(()=>irNav('inicio'),0); return ''; }
+  const tot=r.visitas.reduce((s,v)=>s+(Number(v.cantidad)||0),0);
+  const trailN=(r.trail||[]).length;
+
+  let h=`<div class="gps-chip ${gpsActivo?'':'off'}">
+    <span class="dot"></span> ${gpsActivo?`Grabando recorrido · ${trailN} puntos`:'GPS apagado — toque para activar'}
+    ${gpsActivo?'':'<button class="btn gris" style="width:auto;padding:4px 10px;font-size:12px;margin-left:auto" onclick="iniciarSeguimiento(true)">Activar</button>'}
+  </div>`;
+
+  h+=`<div class="nums">
+    <div class="n"><div class="v">${r.visitas.length}</div><div class="l">Tiendas</div></div>
+    <div class="n"><div class="v">${tot}</div><div class="l">Total Q</div></div>
+    <div class="n"><div class="v">${duracion(r.inicio)}</div><div class="l">Tiempo</div></div>
+  </div>`;
+
+  h+=`<button class="btn grande" onclick="abrirCheckin()">📍 &nbsp;Check-in en tienda</button>`;
+
+  h+=`<div class="seccion-tit">Tiendas visitadas hoy</div>`;
+  if(!r.visitas.length){
+    h+=`<div class="tarjeta vacio"><span class="ic">📍</span>Aún no hay check-in.<br>Dé check-in al llegar a la primera tienda.</div>`;
+  } else {
+    h+=`<div class="tarjeta" style="padding:4px 14px">`;
+    r.visitas.slice().reverse().forEach((v,i)=>{ const nreal=r.visitas.length-i;
+      h+=`<div class="fila toca" onclick="verVisita('${r.id}','${v.id}')">
+        <div class="num">${nreal}</div>
+        <div class="cuerpo"><div class="t">${esc(v.nombreTienda)}</div>
+          <div class="s">${v.nota?esc(v.nota):'Pedido registrado'}</div></div>
+        <div class="lado"><div class="hora">${hhmm(v.hora)}</div>
+          <div class="cant">Q ${Math.round(Number(v.cantidad)||0)}</div></div></div>`; });
+    h+=`</div>`;
+  }
+  h+=bloqueIncidentes(r);
+  h+=`<button class="btn rojo" style="margin-top:4px" onclick="finalizarRuta()">✔️ Finalizar ruta</button>`;
+  return h;
+}
+
+/* ===================== VISTA: Detalle de ruta ===================== */
+function vDetalle(){
+  const r=DB.rutas().find(x=>x.id===ctx.rutaId);
+  if(!r){ setTimeout(()=>irNav('inicio'),0); return ''; }
+  const tot=r.visitas.reduce((s,v)=>s+(Number(v.cantidad)||0),0);
+
+  let h=`<div class="tarjeta">
+    <div style="font-size:12px;color:var(--gris);font-weight:700;text-transform:uppercase;letter-spacing:.4px">${r.fin?'Ruta terminada':'Ruta en curso'}</div>
+    <div style="font-size:19px;font-weight:800;margin:4px 0">${esc(r.nombre||'Ruta')}</div>
+    <div style="font-size:13.5px;color:var(--gris)">${fechaLarga(r.inicio)}</div>
+    <div style="font-size:13.5px;color:var(--gris);margin-top:4px">🕐 ${hhmm(r.inicio)} ${r.fin?'– '+hhmm(r.fin):''} · ⏱️ ${duracion(r.inicio,r.fin)}</div>
+  </div>`;
+
+  // ---- Mapa del recorrido ----
+  h+=`<div class="seccion-tit">Recorrido del vendedor</div>`;
+  h+= mapaRecorrido(r);
+  h+= bloqueIncidentes(r);
+
+  h+=`<div class="nums" style="margin-top:14px">
+    <div class="n"><div class="v">${r.visitas.length}</div><div class="l">Tiendas</div></div>
+    <div class="n"><div class="v">${tot}</div><div class="l">Total Q</div></div>
+  </div>`;
+
+  h+=`<div class="seccion-tit">Paradas</div>`;
+  if(!r.visitas.length){ h+=`<div class="tarjeta vacio">Sin check-ins.</div>`; }
+  else{
+    h+=`<div class="tarjeta" style="padding:4px 14px">`;
+    r.visitas.forEach((v,i)=>{
+      const mapa=(v.lat&&v.lng)?`<a class="link-mapa" href="https://www.google.com/maps?q=${v.lat},${v.lng}" target="_blank" onclick="event.stopPropagation()">📍 mapa</a>`:'';
+      const np=(v.pedido&&v.pedido.length)||0;
+      h+=`<div class="fila">
+        <div class="num">${i+1}</div>
+        <div class="cuerpo"><div class="t">${esc(v.nombreTienda)}</div>
+          <div class="s">Total: <b>Q ${(Number(v.cantidad)||0).toFixed(2)}</b>${np?' · '+np+' prod.':''}${v.nota?' · '+esc(v.nota):''} ${mapa}</div></div>
+        <div class="lado"><div class="hora">${hhmm(v.hora)}</div></div></div>`;
+      if(np||v.foto||(Number(v.cantidad)||0)>0) h+=`<div style="padding:0 4px 10px"><button class="btn gris" style="width:auto;font-size:13px;padding:9px 12px" onclick="imprimirLocal('${r.id}',${i})">🖨️ Imprimir pedido</button></div>`;
+      h+=fotosHTML(v); });
+    h+=`</div>`;
+  }
+
+  if(r.fin){
+    h+=`<div class="btn-fila">
+      <button class="btn gris" onclick="compartirRuta('${r.id}')">📤 Compartir</button>
+      <button class="btn rojo" onclick="borrarRuta('${r.id}')">🗑️ Borrar</button>
+    </div>`;
+  } else { h+=`<button class="btn verde" onclick="ir('ruta')">Continuar esta ruta ›</button>`; }
+  return h;
+}
+
+/* ===================== Mapa del recorrido (SVG, sin internet) ===================== */
+function mapaRecorrido(r){
+  const trail=(r.trail||[]).slice().sort((a,b)=>a.t-b.t);
+  const marks=r.visitas.filter(v=>v.lat&&v.lng).map((v,i)=>({lat:v.lat,lng:v.lng,n: r.visitas.indexOf(v)+1, nombre:v.nombreTienda}));
+  const inicio = (r.inicioLat!=null)?{lat:r.inicioLat,lng:r.inicioLng}:null;
+
+  // puntos para la línea del camino
+  let camino=[];
+  if(trail.length>=2){ camino = (inicio?[inicio]:[]).concat(trail); }
+  else { camino = (inicio?[inicio]:[]).concat(marks.map(m=>({lat:m.lat,lng:m.lng}))); }
+
+  const todos = camino.concat(marks);
+  if(todos.length===0){
+    return `<div class="tarjeta vacio" style="margin-bottom:0"><span class="ic">🛰️</span>
+      Sin ubicación registrada.<br>Active el GPS al iniciar la ruta para ver por dónde pasó.</div>`;
+  }
+
+  // bounding box
+  let minLat=Infinity,maxLat=-Infinity,minLng=Infinity,maxLng=-Infinity;
+  todos.forEach(p=>{ minLat=Math.min(minLat,p.lat);maxLat=Math.max(maxLat,p.lat);
+    minLng=Math.min(minLng,p.lng);maxLng=Math.max(maxLng,p.lng); });
+  const W=300,H=210,pad=26;
+  let spanLat=maxLat-minLat, spanLng=maxLng-minLng;
+  if(spanLat<1e-6) spanLat=1e-6; if(spanLng<1e-6) spanLng=1e-6;
+  const esc2 = Math.max(spanLat, spanLng/Math.cos(((minLat+maxLat)/2)*Math.PI/180));
+  const px=p=>{ const cx=(minLng+maxLng)/2, cy=(minLat+maxLat)/2;
+    const x=pad+((p.lng-cx)/esc2/1.3+0.5)*(W-2*pad);
+    const y=pad+(0.5-(p.lat-cy)/esc2)*(H-2*pad); return [x,y]; };
+
+  let svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  // línea del camino
+  if(camino.length>=2){
+    const pts=camino.map(px).map(c=>c[0].toFixed(1)+','+c[1].toFixed(1)).join(' ');
+    svg+=`<polyline points="${pts}" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>`;
+  }
+  // punto de inicio
+  if(inicio){ const [x,y]=px(inicio);
+    svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#16A34A" stroke="#fff" stroke-width="2"/>
+      <text x="${x.toFixed(1)}" y="${(y-9).toFixed(1)}" font-size="9" fill="#15803D" font-weight="bold" text-anchor="middle">Inicio</text>`; }
+  // marcadores de tiendas (check-ins)
+  marks.forEach(m=>{ const [x,y]=px(m);
+    svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      <text x="${x.toFixed(1)}" y="${(y+3.2).toFixed(1)}" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle">${m.n}</text>`; });
+  svg+=`</svg>`;
+
+  // distancia recorrida y "vueltas"
+  let recorrido=0; for(let i=1;i<camino.length;i++) recorrido+=distM(camino[i-1],camino[i]);
+  const prim=camino[0]||marks[0], ult=camino[camino.length-1]||marks[marks.length-1];
+  const recto = (prim&&ult)?distM(prim,ult):0;
+  let bloqueVueltas='';
+  if(recorrido>50 && marks.length>=2){
+    const ratio = recto>30? recorrido/recto : 1;
+    let cls,txt,ic;
+    if(ratio>=2.5){ cls='mucho'; ic='🔄'; txt=`Dio <b>muchas vueltas</b> — el camino fue ${ratio.toFixed(1)}× más largo que en línea recta.`; }
+    else if(ratio>=1.5){ cls='algo'; ic='↩️'; txt=`Dio <b>algunas vueltas</b> (${ratio.toFixed(1)}× la línea recta).`; }
+    else { cls='directa'; ic='➡️'; txt=`Ruta <b>bastante directa</b>.`; }
+    bloqueVueltas=`<div class="vueltas ${cls}"><span class="big">${ic}</span><div>Recorrido aprox: <b>${fmtDist(recorrido)}</b>. ${txt}</div></div>`;
+  } else if(recorrido>50){
+    bloqueVueltas=`<div class="vueltas directa"><span class="big">📏</span><div>Recorrido aprox: <b>${fmtDist(recorrido)}</b>.</div></div>`;
+  }
+
+  // enlace a Google Maps (abre el recorrido real, con internet)
+  let gmaps='';
+  const ptsG = (inicio?[inicio]:[]).concat(marks);
+  if(ptsG.length>=2){
+    const url='https://www.google.com/maps/dir/'+ptsG.slice(0,10).map(p=>p.lat+','+p.lng).join('/');
+    gmaps=`<a class="btn azul" href="${url}" target="_blank">🗺️ Abrir recorrido en Google Maps</a>`;
+  } else if(ptsG.length===1){
+    gmaps=`<a class="btn azul" href="https://www.google.com/maps?q=${ptsG[0].lat},${ptsG[0].lng}" target="_blank">🗺️ Ver en Google Maps</a>`;
+  }
+
+  return `<div class="mapa-caja">${svg}</div>${bloqueVueltas}${gmaps}`;
+}
+
+/* ===================== VISTA: Tiendas ===================== */
+function vTiendas(){
+  const t=Object.values(DB.tiendas()).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  const rm=resumenMes(mesHoy()); const porId={}; rm.forEach(e=>porId[e.tienda.id]=e);
+  let h=`<div class="seccion-tit">Mis tiendas (${t.length})</div>`;
+  if(!t.length){
+    h+=`<div class="tarjeta vacio"><span class="ic">🏪</span>Todavía no hay tiendas.<br>Se guardan solas al dar el primer check-in.</div>`;
+  } else {
+    h+=`<div class="tarjeta" style="padding:4px 14px">`;
+    t.forEach(x=>{ const e=porId[x.id]; const n=e?e.nVisitas:0;
+      h+=`<div class="fila toca" onclick="ir('tiendaDet',{tiendaId:'${x.id}'})">
+        <div class="num">🏪</div>
+        <div class="cuerpo"><div class="t">${esc(x.nombre)}</div>
+          <div class="s">${x.duena?esc(x.duena):'Sin dueña'}${x.telefono?' · '+esc(x.telefono):''}</div></div>
+        <div class="lado">${medalla(n)}</div>
+        <span class="chev">›</span></div>`; });
+    h+=`</div>`;
+  }
+  h+=`<button class="btn gris" onclick="editarTienda(null)">➕ Agregar tienda manualmente</button>`;
+  return h;
+}
+
+/* ===================== VISTA: Detalle de tienda (historial) ===================== */
+function vTiendaDet(){
+  const t=DB.tiendas()[ctx.tiendaId];
+  if(!t){ setTimeout(()=>irNav('tiendas'),0); return ''; }
+  const tel=telLimpio(t.telefono);
+  const hist=historialTienda(t.id);
+  const esteMes=hist.filter(v=>claveMes(v.hora)===mesHoy());
+  const totalMes=esteMes.reduce((s,v)=>s+v.cantidad,0);
+  const totalTodo=hist.reduce((s,v)=>s+v.cantidad,0);
+
+  let h=`<div class="tarjeta">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><div style="font-size:20px;font-weight:800">🏪 ${esc(t.nombre)}</div>
+        <div style="font-size:13.5px;color:var(--gris);margin-top:3px">${t.duena?esc(t.duena):'Sin dueña'}</div></div>
+      <button class="btn gris" style="width:auto;padding:8px 12px;font-size:13px" onclick="editarTienda('${t.id}')">Editar</button>
+    </div>
+    ${tel?`<a class="btn verde" style="margin-top:12px" href="tel:${tel}">📞 Llamar ${esc(t.telefono)}</a>`:''}
+  </div>`;
+
+  h+=`<div style="display:flex;align-items:center;gap:10px;margin:0 2px 12px">
+    <div style="font-size:13px;color:var(--gris);font-weight:600">Visitas este mes:</div>${medalla(esteMes.length)}
+    ${esteMes.length<META_VISITAS?`<span style="font-size:12px;color:var(--sol-osc);font-weight:600">faltan ${META_VISITAS-esteMes.length}</span>`:''}</div>`;
+
+  h+=`<div class="nums">
+    <div class="n"><div class="v">Q${Math.round(totalMes)}</div><div class="l">Del mes</div></div>
+    <div class="n"><div class="v">${hist.length}</div><div class="l">Visitas totales</div></div>
+    <div class="n"><div class="v">Q${Math.round(totalTodo)}</div><div class="l">Total</div></div>
+  </div>`;
+
+  h+=`<div class="seccion-tit">Cuándo ha comprado</div>`;
+  if(!hist.length){ h+=`<div class="tarjeta vacio">Sin compras registradas todavía.</div>`; }
+  else{
+    h+=`<div class="tarjeta">`;
+    let mesPrev='';
+    hist.forEach(v=>{ const cm=claveMes(v.hora);
+      if(cm!==mesPrev){ mesPrev=cm; h+=`<div class="mes-grupo">${nombreMes(cm)}</div>`; }
+      h+=`<div class="mini-hist">
+        <div class="f">${diaMes(v.hora)} <span class="d2">· ${hhmm(v.hora)}${v.nota?' · '+esc(v.nota):''}</span></div>
+        <div class="c">${v.cantidad}</div></div>`; });
+    h+=`</div>`;
+  }
+  return h;
+}
+
+/* ===================== VISTA: Mes (resumen mensual) ===================== */
+function moverMes(delta){ const [a,m]=mesSel.split('-'); const d=new Date(+a,+m-1+delta,1);
+  mesSel=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); render(); }
+function vMes(){
+  const rm=resumenMes(mesSel).filter(e=>e.nVisitas>0 || DB.tiendas()[e.tienda.id]);
+  // ordenar: pendientes (0<n<meta) primero, luego sin visitas con tienda registrada, luego completas
+  rm.sort((a,b)=>{
+    const ra=a.nVisitas>=META_VISITAS?2:(a.nVisitas>0?0:1);
+    const rb=b.nVisitas>=META_VISITAS?2:(b.nVisitas>0?0:1);
+    if(ra!==rb) return ra-rb;
+    return a.tienda.nombre.localeCompare(b.tienda.nombre);
+  });
+  const totVis=rm.reduce((s,e)=>s+e.nVisitas,0);
+  const totPed=rm.reduce((s,e)=>s+e.total,0);
+  const completas=rm.filter(e=>e.nVisitas>=META_VISITAS).length;
+  const esteMes = mesSel===mesHoy();
+
+  let h=`<div class="mes-sel">
+    <button onclick="moverMes(-1)">‹</button>
+    <div class="mtit">${nombreMes(mesSel)}</div>
+    <button onclick="moverMes(1)" ${esteMes?'disabled style="opacity:.3"':''}>›</button>
+  </div>`;
+
+  h+=`<div class="nums">
+    <div class="n"><div class="v">${totVis}</div><div class="l">Visitas</div></div>
+    <div class="n"><div class="v">${totPed}</div><div class="l">Total Q</div></div>
+    <div class="n"><div class="v" style="color:var(--verde)">${completas}</div><div class="l">Con 3 visitas</div></div>
+  </div>`;
+
+  h+=`<div style="font-size:12px;color:var(--gris);margin:0 2px 8px">Meta: ${META_VISITAS} visitas por tienda al mes.</div>`;
+
+  if(!rm.length){ h+=`<div class="tarjeta vacio"><span class="ic">📅</span>Sin movimiento este mes.</div>`; return h; }
+
+  h+=`<div class="tarjeta" style="padding:4px 14px">`;
+  rm.forEach(e=>{
+    h+=`<div class="fila toca" onclick="ir('tiendaDet',{tiendaId:'${e.tienda.id}'})">
+      <div class="num">🏪</div>
+      <div class="cuerpo"><div class="t">${esc(e.tienda.nombre)}</div>
+        <div class="s">${e.ultima?'Última: '+diaMes(e.ultima):'Sin visitas este mes'} · Q ${Math.round(e.total)}</div></div>
+      <div class="lado">${medalla(e.nVisitas)}</div>
+      <span class="chev">›</span></div>`; });
+  h+=`</div>`;
+  return h;
+}
+
+/* ===================== VISTA: Respaldo ===================== */
+function vRespaldo(){
+  const nt=Object.keys(DB.tiendas()).length, nr=DB.rutas().length;
+  return cloudCardHTML() + `
+  <div class="seccion-tit">Empresa</div>
+  <div class="tarjeta">
+    <div class="campo"><label>Nombre de la empresa (sale arriba en la app)</label>
+      <input id="cfgEmpresa" value="${esc(DB._leer('ssn_empresa','')||'')}" placeholder="Ej. Surtidora Sol del Norte"></div>
+    <button class="btn gris" onclick="guardarEmpresa()">Guardar nombre</button>
+  </div>
+  <div class="seccion-tit">Respaldo en este teléfono</div>
+  <div class="tarjeta">
+    <div style="font-size:16px;font-weight:800;margin-bottom:6px">💾 Respaldo de datos</div>
+    <div style="font-size:13.5px;color:var(--gris);line-height:1.5">
+      Todo se guarda en este teléfono. Para no perder nada, descargue el respaldo cada cierto tiempo
+      y guárdelo en su WhatsApp o correo.</div>
+  </div>
+  <div class="nums">
+    <div class="n"><div class="v">${nt}</div><div class="l">Tiendas</div></div>
+    <div class="n"><div class="v">${nr}</div><div class="l">Rutas</div></div>
+  </div>
+  <button class="btn azul" onclick="exportar()">⬇️ Descargar respaldo</button>
+  <div class="btn-fila"><button class="btn gris" onclick="document.getElementById('fileImp').click()">⬆️ Restaurar respaldo</button></div>
+  <input type="file" id="fileImp" accept="application/json,.json" style="display:none" onchange="importar(event)">
+  <div class="pie">RutasGT · Versión ${APP_VERSION} · ${APP_FECHA}</div>`;
+}
+
+/* ===================== GPS / Seguimiento del recorrido ===================== */
+/* Funciona de dos formas:
+   - En la app NATIVA de Android (Capacitor): usa el plugin de ubicación en
+     segundo plano, que graba aunque la pantalla esté bloqueada o la app cerrada.
+   - En el navegador (web): usa el GPS del navegador, que solo graba con la app abierta. */
+let watchId=null, gpsActivo=false, ultimaPos=null, ultimoGuardado=0, wakeLock=null, bgWatcherId=null;
+
+function esNativo(){ return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
+function pluginBG(){ try{ return window.Capacitor.Plugins.BackgroundGeolocation; }catch(e){ return null; } }
+
+async function pedirWake(){ // mantiene la pantalla encendida mientras hay ruta (solo web)
+  try{ if(!esNativo() && 'wakeLock' in navigator && DB.rutaActiva()){ wakeLock=await navigator.wakeLock.request('screen'); } }catch(e){}
+}
+function soltarWake(){ try{ if(wakeLock){ wakeLock.release(); wakeLock=null; } }catch(e){} }
+
+function iniciarSeguimiento(avisar){
+  if(esNativo() && pluginBG()){ iniciarNativo(avisar); return; }
+  // ----- Web -----
+  pedirWake();
+  if(!navigator.geolocation){ if(avisar) toast('Este teléfono no tiene GPS disponible'); return; }
+  if(watchId!=null) return;
+  navigator.geolocation.getCurrentPosition(p=>{
+    procesarPos(p.coords.latitude, p.coords.longitude);
+  },()=>{},{enableHighAccuracy:true,timeout:8000,maximumAge:30000});
+  watchId=navigator.geolocation.watchPosition(
+    p=>procesarPos(p.coords.latitude,p.coords.longitude), ()=>{},
+    {enableHighAccuracy:true, maximumAge:5000, timeout:25000});
+  gpsActivo=true;
+  if(vista==='ruta') render();
+  if(avisar) toast('🛰️ Grabando recorrido');
+}
+
+function iniciarNativo(avisar){
+  const BG=pluginBG(); if(!BG) return;
+  if(bgWatcherId){ gpsActivo=true; return; }
+  BG.addWatcher({
+    requestPermissions:true, stale:false, distanceFilter:15,
+    backgroundTitle:'Rutas Sol del Norte',
+    backgroundMessage:'Grabando el recorrido de la ruta'
+  }, (location, error)=>{
+    if(error){ if(error.code==='NOT_AUTHORIZED') toast('⚠️ Active el permiso de ubicación "Todo el tiempo"'); return; }
+    if(location) procesarPos(location.latitude, location.longitude);
+  }).then(gid=>{ bgWatcherId=gid; gpsActivo=true; if(vista==='ruta') render(); });
+  if(avisar) toast('🛰️ Grabando recorrido (segundo plano)');
+}
+
+function detenerSeguimiento(){
+  if(watchId!=null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
+  if(bgWatcherId){ const BG=pluginBG(); if(BG) BG.removeWatcher({id:bgWatcherId}); bgWatcherId=null; }
+  gpsActivo=false; soltarWake();
+}
+
+function procesarPos(lat,lng){
+  ultimaPos={lat:+(+lat).toFixed(6), lng:+(+lng).toFixed(6), t:Date.now()}; // hora del teléfono
+  const activaId=DB.rutaActiva(); if(!activaId) return;
+  const rutas=DB.rutas(); const r=rutas.find(x=>x.id===activaId); if(!r) return;
+  if(r.inicioLat==null){ r.inicioLat=ultimaPos.lat; r.inicioLng=ultimaPos.lng; }
+  if(!r.trail) r.trail=[];
+  const last=r.trail[r.trail.length-1]; const ahoraMs=Date.now();
+  if(!last || distM(last,ultimaPos)>=15 || (ultimaPos.t-last.t)>=45000){
+    r.trail.push({lat:ultimaPos.lat,lng:ultimaPos.lng,t:ultimaPos.t});
+    DB.guardarRutas(rutas);
+    if(vista==='ruta' && ahoraMs-ultimoGuardado>8000){ ultimoGuardado=ahoraMs; render(); }
+  }
+}
+
+/* ===================== Detección de apagón / corte (batería + latido) ===================== */
+async function leerBateria(){
+  try{ if(navigator.getBattery){ const b=await navigator.getBattery();
+    return {nivel:Math.round(b.level*100), cargando:!!b.charging}; } }catch(e){}
+  return {nivel:null, cargando:null};
+}
+async function latido(){ // "signo de vida" mientras la ruta está activa
+  const act=DB.rutaActiva(); if(!act) return;
+  const b=await leerBateria();
+  DB._grabar('ssn_latido',{t:Date.now(), nivel:b.nivel, cargando:b.cargando, rutaId:act});
+}
+function textoCorte(i){
+  const min=Math.max(1,Math.round((i.hasta-i.desde)/60000));
+  const base=`De ${hhmm(new Date(i.desde).toISOString())} a ${hhmm(new Date(i.hasta).toISOString())} (${min} min) la app no estuvo grabando.`;
+  let causa, tipo;
+  if(i.nivel==null){ causa='No se pudo leer la batería; no se sabe si fue apagón o solo se cerró la app.'; tipo='gris'; }
+  else if(i.cargando){ causa=`El teléfono venía cargando (${i.nivel}%).`; tipo='ok'; }
+  else if(i.nivel>20){ causa=`Parece que apagó el teléfono o cerró la app — no fue por batería (venía en ${i.nivel}%).`; tipo='mucho'; }
+  else if(i.nivel<=10){ causa=`Posiblemente se descargó la batería (venía en ${i.nivel}%).`; tipo='algo'; }
+  else { causa=`Venía en ${i.nivel}% de batería.`; tipo='algo'; }
+  return {base, causa, min, tipo, nivel:i.nivel};
+}
+function revisarCorte(){
+  const act=DB.rutaActiva(); if(!act) return;
+  const l=DB._leer('ssn_latido',null); if(!l||l.rutaId!==act) return;
+  if(Date.now()-l.t>120000){ // más de 2 min sin señal de vida = hubo un corte
+    const rutas=DB.rutas(); const r=rutas.find(x=>x.id===act); if(!r) return;
+    if(!r.incidentes) r.incidentes=[];
+    if(!r.incidentes.some(i=>Math.abs(i.desde-l.t)<5000)){
+      const inc={desde:l.t, hasta:Date.now(), nivel:l.nivel, cargando:l.cargando};
+      r.incidentes.push(inc); DB.guardarRutas(rutas); syncDebounced();
+      // Se registra en silencio; queda anotado en el detalle de la ruta para quien monitorea.
+    }
+  }
+}
+function bloqueIncidentes(r){
+  if(!r.incidentes||!r.incidentes.length) return '';
+  let h=`<div class="seccion-tit">⚠️ Interrupciones (${r.incidentes.length})</div><div class="tarjeta" style="padding:4px 14px">`;
+  r.incidentes.slice().sort((a,b)=>a.desde-b.desde).forEach(i=>{ const tc=textoCorte(i);
+    h+=`<div class="mini-hist"><div class="f" style="max-width:76%">${hhmm(new Date(i.desde).toISOString())}–${hhmm(new Date(i.hasta).toISOString())}
+      <span class="d2">· ${tc.min} min · ${tc.causa}</span></div>
+      <div class="c" style="font-size:13px">${i.nivel==null?'—':i.nivel+'%'}</div></div>`; });
+  h+=`</div>`; return h;
+}
+
+/* ===================== Acciones: Rutas ===================== */
+function iniciarRuta(){
+  const r={ id:id(), nombre:'Ruta '+fechaCorta(ahora()), inicio:ahora(), fin:null,
+    visitas:[], trail:[], inicioLat:null, inicioLng:null, incidentes:[] };
+  const rutas=DB.rutas(); rutas.push(r); DB.guardarRutas(rutas); DB.guardarActiva(r.id);
+  iniciarSeguimiento(false); latido();
+  toast('🚚 Ruta iniciada'); pila=[]; vista='ruta'; ctx={}; render();
+}
+function finalizarRuta(){
+  const r=DB.rutas().find(x=>x.id===DB.rutaActiva()); if(!r) return;
+  if(!r.visitas.length){ if(!confirm('Esta ruta no tiene ningún check-in. ¿Terminarla igual?')) return; }
+  else if(!confirm('¿Finalizar la ruta de hoy?')) return;
+  const rutas=DB.rutas(); const rr=rutas.find(x=>x.id===r.id);
+  rr.fin=ahora(); DB.guardarRutas(rutas); DB.guardarActiva(null); detenerSeguimiento();
+  toast('✅ Ruta finalizada'); pila=[]; vista='detalle'; ctx={rutaId:r.id}; render(); sync(true);
+}
+function borrarRuta(rid){
+  if(!confirm('¿Borrar esta ruta? No se puede recuperar.')) return;
+  DB.guardarRutas(DB.rutas().filter(x=>x.id!==rid)); borrarNube('rutas',rid); toast('Ruta borrada'); irNav('inicio');
+}
+
+/* ===================== Check-in ===================== */
+let ciTienda=null, ciUbic=null, ciFoto=null, ciFotoCerr=null, ciPedido=[];
+function renderLineas(){
+  const cont=document.getElementById('pedidoLineas'); if(!cont) return;
+  cont.innerHTML = ciPedido.map((l,i)=>`
+    <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+      <input value="${esc(l.cant)}" oninput="ciPedido[${i}].cant=this.value" placeholder="Cant" inputmode="numeric" style="width:54px;border:1.5px solid var(--linea);border-radius:10px;padding:10px 8px;font-size:15px;font-family:inherit">
+      <input value="${esc(l.desc)}" oninput="ciPedido[${i}].desc=this.value" placeholder="Producto" style="flex:1;min-width:0;border:1.5px solid var(--linea);border-radius:10px;padding:10px;font-size:15px;font-family:inherit">
+      <input value="${esc(l.importe)}" oninput="ciPedido[${i}].importe=this.value;calcTotal()" placeholder="Q" inputmode="decimal" style="width:68px;border:1.5px solid var(--linea);border-radius:10px;padding:10px 8px;font-size:15px;font-family:inherit">
+      <button type="button" onclick="quitarLinea(${i})" style="border:none;background:#FEE2E2;color:#DC2626;border-radius:10px;width:34px;height:40px;font-size:15px;flex:0 0 auto;cursor:pointer">✕</button>
+    </div>`).join('');
+  calcTotal();
+}
+function calcTotal(){ const t=ciPedido.reduce((s,l)=>s+(parseFloat(l.importe)||0),0); const el=document.getElementById('pedidoTotal'); if(el && t>0) el.value=t.toFixed(2); return t; }
+function agregarLinea(){ ciPedido.push({cant:'',desc:'',importe:''}); renderLineas();
+  setTimeout(()=>{ const c=document.getElementById('pedidoLineas'); if(c){ const ins=c.querySelectorAll('div'); const last=ins[ins.length-1]; if(last){ const d=last.querySelectorAll('input')[1]; if(d) d.focus(); } } },30); }
+function quitarLinea(i){ ciPedido.splice(i,1); if(!ciPedido.length) ciPedido.push({cant:'',desc:'',importe:''}); renderLineas(); }
+function comprimirImagen(file, cb){
+  const img=new Image(), rd=new FileReader();
+  rd.onload=()=>{ img.onload=()=>{
+    const max=1000; let w=img.width, h=img.height;
+    if(w>h && w>max){ h=Math.round(h*max/w); w=max; } else if(h>max){ w=Math.round(w*max/h); h=max; }
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    try{ cb(c.toDataURL('image/jpeg',0.55)); }catch(e){ cb(null); }
+  }; img.onerror=()=>cb(null); img.src=rd.result; };
+  rd.onerror=()=>cb(null); rd.readAsDataURL(file);
+}
+function elegirFoto(ev, slot){ const f=ev.target.files[0]; if(!f) return; toast('Procesando foto…');
+  const prevId = slot==='cerr'?'ciFotoCerrPrev':'ciFotoPrev';
+  const varName = slot==='cerr'?'ciFotoCerr':'ciFoto';
+  comprimirImagen(f,d=>{ if(!d){ toast('No se pudo leer la foto'); return; }
+    if(slot==='cerr') ciFotoCerr=d; else ciFoto=d;
+    const p=document.getElementById(prevId);
+    if(p) p.innerHTML=`<img src="${d}" style="width:100%;border-radius:12px;margin-top:4px">
+      <button type="button" class="btn gris" style="margin-top:8px" onclick="${varName}=null;document.getElementById('${prevId}').innerHTML=''">Quitar foto</button>`; });
+  ev.target.value='';
+}
+function abrirCheckin(){
+  ciTienda=null; ciUbic=null; ciFoto=null; ciFotoCerr=null; ciPedido=[{cant:'',desc:'',importe:''}];
+  // usa la última posición del GPS si es reciente; si no, pide una
+  if(ultimaPos && Date.now()-ultimaPos.t<30000){ ciUbic={lat:ultimaPos.lat,lng:ultimaPos.lng}; }
+  else if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(
+    p=>{ ciUbic={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};
+      const el=document.getElementById('ciUbicTxt'); if(el) el.textContent='📍 Ubicación capturada'; },
+    ()=>{}, {enableHighAccuracy:true,timeout:8000,maximumAge:15000}); }
+  mostrarSelectorTienda('');
+}
+function mostrarSelectorTienda(filtro){
+  const todas=Object.values(DB.tiendas()).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  const f=(filtro||'').toLowerCase().trim();
+  const lista=f?todas.filter(t=>t.nombre.toLowerCase().includes(f)||(t.duena||'').toLowerCase().includes(f)):todas;
+  let op=`<div class="opc-tienda opc-nueva" onclick="formCheckin(null)"><span class="ic">➕</span> Nueva tienda${f?` “${esc(filtro)}”`:''}</div>`;
+  lista.forEach(t=>{ op+=`<div class="opc-tienda" onclick="formCheckin('${t.id}')">
+    <span class="ic">🏪</span><div class="cuerpo"><div class="t">${esc(t.nombre)}</div>
+    <div class="s">${t.duena?esc(t.duena):''}${t.telefono?' · '+esc(t.telefono):''}</div></div></div>`; });
+  if(!lista.length&&f) op+=`<div class="vacio" style="padding:14px">No hay tiendas con ese nombre.</div>`;
+  abrirHoja(`<h3>📍 Check-in</h3><div class="psub">Escoja la tienda o agregue una nueva.</div>
+    <div class="busca"><span class="lupa">🔍</span>
+      <input id="buscaTienda" placeholder="Buscar tienda..." value="${esc(filtro)}" oninput="mostrarSelectorTienda(this.value)" autocomplete="off"></div>
+    <div id="listaTiendas">${op}</div>`);
+  const inp=document.getElementById('buscaTienda'); if(inp&&filtro){ inp.focus(); const v=inp.value; inp.value=''; inp.value=v; }
+}
+function formCheckin(tid){
+  ciTienda=tid?DB.tiendas()[tid]:null; const nueva=!ciTienda;
+  let h=`<h3>${nueva?'🏪 Nueva tienda':'🛒 Nuevo pedido'}</h3>`;
+  if(nueva){
+    h+=`<div class="psub">Primera visita: ingrese los datos de la tienda.</div>
+      <div class="campo"><label>Nombre de la tienda <span class="req">*</span></label><input id="ciNombre" placeholder="Ej. Tienda Zulma" autocomplete="off"></div>
+      <div class="campo"><label>Nombre de la dueña / dueño <span class="req">*</span></label><input id="ciDuena" placeholder="Ej. Zulma" autocomplete="off"></div>
+      <div class="campo"><label>Número de teléfono <span class="req">*</span></label><input id="ciTel" type="tel" inputmode="tel" placeholder="Ej. 5555-5555" autocomplete="off"></div>`;
+  } else {
+    const n=historialTienda(ciTienda.id).filter(v=>claveMes(v.hora)===mesHoy()).length;
+    h+=`<div class="caja-tienda"><div class="n">🏪 ${esc(ciTienda.nombre)}</div>
+      <div class="d">${ciTienda.duena?esc(ciTienda.duena):'Sin dueña'}${ciTienda.telefono?' · '+esc(ciTienda.telefono):''}</div>
+      <span class="badge">Visita ${n+1} de ${META_VISITAS} este mes</span></div>`;
+  }
+  h+=`<div class="campo"><label>Pedido</label>
+      <div style="font-size:12px;color:var(--gris-claro);margin-bottom:8px">Cantidad · producto · importe (Q). La "cantidad de pedido" se llena sola con el total.</div>
+      <div id="pedidoLineas"></div>
+      <button type="button" class="btn gris" onclick="agregarLinea()">➕ Agregar producto</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:2px solid var(--linea)">
+        <span style="font-weight:700;color:var(--gris)">Total del pedido</span>
+        <div style="display:flex;align-items:center;gap:5px"><span style="font-size:18px;font-weight:800;color:var(--sol-osc)">Q</span>
+          <input id="pedidoTotal" type="number" inputmode="decimal" min="0" value="0" style="width:120px;text-align:right;font-size:18px;font-weight:800;color:var(--sol-osc);border:1.5px solid var(--linea);border-radius:10px;padding:9px;font-family:inherit"></div></div>
+      <div style="font-size:11.5px;color:var(--gris-claro);margin-top:6px">Detalle los productos arriba (se suma solo) <b>o</b> solo escriba aquí el total y tome la foto de la proforma.</div>
+      <input type="file" id="ciFotoProfInp" accept="image/*" capture="environment" style="display:none" onchange="elegirFoto(event,'prof')">
+      <button type="button" class="btn azul" style="margin-top:10px" onclick="document.getElementById('ciFotoProfInp').click()">📄 Foto de la proforma</button>
+      <div id="ciFotoPrev"></div></div>
+    <div class="campo"><label>Hora del check-in</label><input id="ciHora" type="time" value="${new Date().toTimeString().slice(0,5)}"></div>
+    <div class="campo"><label>Nota (opcional)</label><textarea id="ciNota" placeholder="Ej. cerrado, no había nadie, vuelvo mañana"></textarea></div>
+    <div class="campo"><label>Foto de tienda cerrada (opcional)</label>
+      <div style="font-size:12px;color:var(--gris-claro);margin-bottom:8px">Si la dejó en Q 0 porque la tienda estaba cerrada, tome foto de la tienda como prueba.</div>
+      <input type="file" id="ciFotoCerrInp" accept="image/*" capture="environment" style="display:none" onchange="elegirFoto(event,'cerr')">
+      <button type="button" class="btn gris" onclick="document.getElementById('ciFotoCerrInp').click()">🔒 Foto de tienda cerrada</button>
+      <div id="ciFotoCerrPrev"></div></div>
+    <div style="font-size:12px;color:var(--gris-claro);margin-bottom:14px" id="ciUbicTxt">${ciUbic?'📍 Ubicación capturada':'📡 Buscando ubicación...'}</div>
+    <button class="btn verde grande" onclick="guardarCheckin()">✔️ Guardar check-in</button>
+    <button class="btn gris" style="margin-top:10px" onclick="mostrarSelectorTienda('')">‹ Cambiar tienda</button>`;
+  abrirHoja(h);
+  renderLineas();
+  if(nueva){ const n=document.getElementById('ciNombre'); if(n) n.focus(); }
+}
+function guardarCheckin(){
+  const rutas=DB.rutas(); const r=rutas.find(x=>x.id===DB.rutaActiva());
+  if(!r){ toast('No hay ruta activa'); return; }
+  const hora=document.getElementById('ciHora').value;
+  const nota=document.getElementById('ciNota').value.trim();
+  const pedido=ciPedido.filter(l=>(l.desc&&l.desc.trim())||parseFloat(l.importe)).map(l=>({cant:(l.cant||'').trim(),desc:(l.desc||'').trim(),importe:parseFloat(l.importe)||0}));
+  const sumaLineas=Math.round(pedido.reduce((s,l)=>s+l.importe,0)*100)/100;
+  const manual=Math.round((parseFloat((document.getElementById('pedidoTotal')||{}).value)||0)*100)/100;
+  const total = sumaLineas>0 ? sumaLineas : manual;
+  let tienda=ciTienda;
+  if(!tienda){
+    const nombre=document.getElementById('ciNombre').value.trim();
+    const duena=document.getElementById('ciDuena').value.trim();
+    const tel=document.getElementById('ciTel').value.trim();
+    if(!nombre){ toast('⚠️ Ingrese el nombre de la tienda'); document.getElementById('ciNombre').focus(); return; }
+    if(!duena){ toast('⚠️ Ingrese el nombre del propietario'); document.getElementById('ciDuena').focus(); return; }
+    if(!tel){ toast('⚠️ Ingrese el número de teléfono'); document.getElementById('ciTel').focus(); return; }
+    tienda={id:id(),nombre,duena,telefono:tel,creada:ahora()};
+    const ts=DB.tiendas(); ts[tienda.id]=tienda; DB.guardarTiendas(ts);
+  }
+  let horaISO=ahora();
+  if(hora){ const d=new Date(); const [H,M]=hora.split(':'); d.setHours(+H,+M,0,0); horaISO=d.toISOString(); }
+  r.visitas.push({id:id(),tiendaId:tienda.id,nombreTienda:tienda.nombre,hora:horaISO,
+    cantidad:total,pedido,nota,lat:ciUbic?ciUbic.lat:null,lng:ciUbic?ciUbic.lng:null,foto:ciFoto||null,fotoCerrada:ciFotoCerr||null});
+  DB.guardarRutas(rutas); cerrarHoja(); toast('✅ Check-in guardado'); render(); syncDebounced();
+}
+function verVisita(rid,vid){
+  const r=DB.rutas().find(x=>x.id===rid); if(!r) return;
+  const v=r.visitas.find(x=>x.id===vid); if(!v) return;
+  const t=DB.tiendas()[v.tiendaId]||{}; const tel=telLimpio(t.telefono);
+  const idx=r.visitas.findIndex(x=>x.id===vid);
+  const mapa=(v.lat&&v.lng)?`<a class="btn azul" style="margin-top:8px" href="https://www.google.com/maps?q=${v.lat},${v.lng}" target="_blank">📍 Ver ubicación en mapa</a>`:'';
+  const lineasHTML=(v.pedido&&v.pedido.length)?`<div class="tarjeta" style="padding:4px 14px">${v.pedido.map(l=>`<div class="mini-hist"><div class="f">${esc(l.cant||'')} ${esc(l.desc||'')}</div><div class="c" style="font-size:14px">Q ${(Number(l.importe)||0).toFixed(2)}</div></div>`).join('')}</div>`:'';
+  abrirHoja(`<h3>🏪 ${esc(v.nombreTienda)}</h3>
+    <div class="psub">${t.duena?esc(t.duena):''}${t.telefono?' · '+esc(t.telefono):''}</div>
+    <div class="nums"><div class="n"><div class="v">Q ${(Number(v.cantidad)||0).toFixed(2)}</div><div class="l">Total</div></div>
+      <div class="n"><div class="v">${hhmm(v.hora)}</div><div class="l">Hora</div></div></div>
+    ${lineasHTML}
+    ${((v.pedido&&v.pedido.length)||v.foto||(Number(v.cantidad)||0)>0)?`<button class="btn azul" onclick="imprimirLocal('${rid}',${idx})">🖨️ Imprimir pedido</button>`:''}
+    ${v.nota?`<div class="tarjeta" style="margin-top:10px"><b>Nota:</b> ${esc(v.nota)}</div>`:''}
+    ${fotosHTML(v)}
+    ${tel?`<a class="btn verde" href="tel:${tel}">📞 Llamar</a>`:''}
+    ${mapa}
+    <button class="btn rojo" style="margin-top:10px" onclick="borrarVisita('${rid}','${vid}')">🗑️ Quitar este check-in</button>
+    <button class="btn gris" style="margin-top:10px" onclick="cerrarHoja()">Cerrar</button>`);
+}
+function borrarVisita(rid,vid){
+  if(!confirm('¿Quitar este check-in?')) return;
+  const rutas=DB.rutas(); const r=rutas.find(x=>x.id===rid); if(!r) return;
+  r.visitas=r.visitas.filter(x=>x.id!==vid); DB.guardarRutas(rutas); borrarNube('visitas',vid); cerrarHoja(); toast('Check-in quitado'); render(); syncDebounced();
+}
+
+function fotosHTML(v){
+  let h='';
+  if(v.foto) h+=`<div style="padding:0 4px 6px"><div style="font-size:11px;color:var(--gris);font-weight:700;margin-bottom:3px">📄 Proforma</div><img src="${v.foto}" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px"></div>`;
+  if(v.fotoCerrada) h+=`<div style="padding:0 4px 10px"><div style="font-size:11px;color:var(--gris);font-weight:700;margin-bottom:3px">🔒 Tienda cerrada</div><img src="${v.fotoCerrada}" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px"></div>`;
+  return h;
+}
+
+/* ===================== Comanda imprimible (PDF) ===================== */
+function comandaHTML(v,t,vendedor){
+  const lineas=(v.pedido||[]);
+  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#000;padding:14px;max-width:460px;margin:0 auto">
+    <div style="text-align:center;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:10px">
+      <div style="font-size:22px;font-weight:800">${esc(nombreEmpresa())}</div>
+      <div style="font-size:13px;letter-spacing:1px">COMANDA / PEDIDO</div>
+    </div>
+    <div style="font-size:13px;line-height:1.6;margin-bottom:10px">
+      <div><b>Tienda:</b> ${esc(v.nombreTienda||'')}</div>
+      ${t&&t.duena?`<div><b>Cliente:</b> ${esc(t.duena)}</div>`:''}
+      ${t&&t.telefono?`<div><b>Tel:</b> ${esc(t.telefono)}</div>`:''}
+      <div><b>Fecha:</b> ${fechaLarga(v.hora)} · ${hhmm(v.hora)}</div>
+      ${vendedor?`<div><b>Vendedor:</b> ${esc(vendedor)}</div>`:''}
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead><tr style="border-bottom:2px solid #000">
+        <th style="text-align:left;padding:5px 4px;width:46px">Cant</th>
+        <th style="text-align:left;padding:5px 4px">Descripción</th>
+        <th style="text-align:right;padding:5px 4px;width:74px">Importe</th></tr></thead>
+      <tbody>${lineas.length? lineas.map(l=>`<tr style="border-bottom:1px solid #bbb">
+        <td style="padding:5px 4px">${esc(l.cant||'')}</td>
+        <td style="padding:5px 4px">${esc(l.desc||'')}</td>
+        <td style="padding:5px 4px;text-align:right">${(Number(l.importe)||0).toFixed(2)}</td></tr>`).join('') : '<tr><td colspan="3" style="padding:8px;text-align:center;color:#666">Sin productos</td></tr>'}</tbody>
+    </table>
+    <div style="text-align:right;font-size:19px;font-weight:800;margin-top:10px;border-top:3px double #000;padding-top:8px">TOTAL&nbsp;&nbsp;Q ${(Number(v.cantidad)||0).toFixed(2)}</div>
+    ${v.nota?`<div style="font-size:12px;margin-top:10px;border:1px solid #000;padding:6px;border-radius:4px"><b>Nota:</b> ${esc(v.nota)}</div>`:''}
+    ${v.foto?`<div style="margin-top:12px;text-align:center"><div style="font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:4px">PROFORMA (foto)</div><img src="${v.foto}" style="max-width:100%;border:1px solid #000"></div>`:''}
+  </div>`;
+}
+function imprimir(v,t,vendedor){
+  const pa=document.getElementById('printArea'); if(!pa){ toast('No se puede imprimir aquí'); return; }
+  pa.innerHTML=comandaHTML(v,t,vendedor);
+  setTimeout(()=>{ window.print(); setTimeout(()=>{ pa.innerHTML=''; },800); },100);
+}
+function imprimirLocal(rid,i){ const r=DB.rutas().find(x=>x.id===rid); if(!r) return; const v=r.visitas[i]; if(!v) return;
+  imprimir(v, DB.tiendas()[v.tiendaId]||null, null); }
+function imprimirMon(rid,i){ const r=(monitorData.rutas||[]).find(x=>x.id===rid); if(!r) return; const v=r.visitas[i]; if(!v) return;
+  imprimir(v, null, monitorData.nombres[r.vendedor_id]||''); }
+
+/* ===================== Tiendas (editar) ===================== */
+function editarTienda(tid){
+  const t=tid?DB.tiendas()[tid]:{nombre:'',duena:'',telefono:''};
+  abrirHoja(`<h3>${tid?'✏️ Editar tienda':'🏪 Nueva tienda'}</h3>
+    <div class="psub">Estos datos salen solos en las próximas visitas.</div>
+    <div class="campo"><label>Nombre de la tienda <span class="req">*</span></label><input id="etNombre" value="${esc(t.nombre)}" placeholder="Ej. Tienda Pedro" autocomplete="off"></div>
+    <div class="campo"><label>Nombre de la dueña / dueño</label><input id="etDuena" value="${esc(t.duena)}" placeholder="Ej. Pedro" autocomplete="off"></div>
+    <div class="campo"><label>Número de teléfono</label><input id="etTel" type="tel" inputmode="tel" value="${esc(t.telefono)}" placeholder="Ej. 5555-5555" autocomplete="off"></div>
+    <button class="btn verde grande" onclick="guardarTienda('${tid||''}')">💾 Guardar</button>
+    ${tid?`<button class="btn rojo" style="margin-top:10px" onclick="borrarTienda('${tid}')">🗑️ Borrar tienda</button>`:''}
+    <button class="btn gris" style="margin-top:10px" onclick="cerrarHoja()">Cancelar</button>`);
+  setTimeout(()=>{const n=document.getElementById('etNombre'); if(n)n.focus();},100);
+}
+function guardarTienda(tid){
+  const nombre=document.getElementById('etNombre').value.trim();
+  if(!nombre){ toast('⚠️ Ingrese el nombre'); return; }
+  const ts=DB.tiendas();
+  if(tid){ ts[tid].nombre=nombre; ts[tid].duena=document.getElementById('etDuena').value.trim(); ts[tid].telefono=document.getElementById('etTel').value.trim(); }
+  else { const n={id:id(),nombre,duena:document.getElementById('etDuena').value.trim(),telefono:document.getElementById('etTel').value.trim(),creada:ahora()}; ts[n.id]=n; }
+  DB.guardarTiendas(ts); cerrarHoja(); toast('✅ Tienda guardada'); render(); syncDebounced();
+}
+function borrarTienda(tid){
+  if(!confirm('¿Borrar esta tienda del directorio? Las rutas pasadas no cambian.')) return;
+  const ts=DB.tiendas(); delete ts[tid]; DB.guardarTiendas(ts); borrarNube('tiendas',tid); cerrarHoja(); toast('Tienda borrada'); irNav('tiendas');
+}
+
+/* ===================== Respaldo ===================== */
+async function exportar(){
+  const data={_app:'rutas-ssn',_version:2,_fecha:ahora(),tiendas:DB.tiendas(),rutas:DB.rutas(),activa:DB.rutaActiva()};
+  const texto=JSON.stringify(data,null,2);
+  const nombre=`respaldo-rutas-${fechaCorta(ahora()).replace(/ /g,'-')}.json`;
+  try{ const dl=await claude.use("downloads"); if(dl){ await dl.save({filename:nombre,data:texto}); toast('⬇️ Respaldo descargado'); return; } }catch(e){}
+  try{ if(navigator.share){ await navigator.share({title:'Respaldo rutas',text:texto}); toast('📤 Respaldo compartido'); return; } }catch(e){}
+  try{ await navigator.clipboard.writeText(texto); toast('📋 Respaldo copiado — péguelo en WhatsApp o correo'); return; }catch(e){}
+  toast('⚠️ No se pudo descargar en este navegador');
+}
+function importar(ev){
+  const f=ev.target.files[0]; if(!f) return; const rd=new FileReader();
+  rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(!d.tiendas||!d.rutas) throw 0;
+    if(!confirm('¿Restaurar este respaldo? Reemplaza los datos de este teléfono.')) return;
+    DB.guardarTiendas(d.tiendas); DB.guardarRutas(d.rutas); DB.guardarActiva(d.activa||null);
+    toast('✅ Respaldo restaurado'); irNav('inicio'); }catch(e){ toast('⚠️ Archivo no válido'); } };
+  rd.readAsText(f); ev.target.value='';
+}
+function borrarTodo(){
+  if(!confirm('¿Borrar TODAS las tiendas y rutas de este teléfono?')) return;
+  if(!confirm('Esto es definitivo. ¿Seguro?')) return;
+  DB.guardarTiendas({}); DB.guardarRutas([]); DB.guardarActiva(null); toast('Todo borrado'); irNav('inicio');
+}
+
+/* ===================== Compartir resumen ===================== */
+function compartirRuta(rid){
+  const r=DB.rutas().find(x=>x.id===rid); if(!r) return;
+  const tot=r.visitas.reduce((s,v)=>s+(Number(v.cantidad)||0),0);
+  let txt=`🚚 RUTA ${nombreEmpresa()}\n${fechaLarga(r.inicio)}\n🕐 ${hhmm(r.inicio)} – ${hhmm(r.fin)} (${duracion(r.inicio,r.fin)})\n🏪 ${r.visitas.length} tiendas · 💵 Q ${Math.round(tot)}\n\n`;
+  r.visitas.forEach((v,i)=>{ txt+=`${i+1}. ${v.nombreTienda} — ${hhmm(v.hora)} — Q ${Math.round(Number(v.cantidad)||0)}${v.nota?' ('+v.nota+')':''}\n`; });
+  if(navigator.share) navigator.share({title:'Ruta',text:txt}).catch(()=>{});
+  else navigator.clipboard.writeText(txt).then(()=>toast('📋 Resumen copiado')).catch(()=>toast('No se pudo copiar'));
+}
+
+/* ===================== Hoja (modal) ===================== */
+function abrirHoja(html){ document.getElementById('hoja').innerHTML=`<div class="agarre"></div>`+html;
+  document.getElementById('hojaFondo').classList.add('ver'); }
+function cerrarHoja(){ document.getElementById('hojaFondo').classList.remove('ver'); }
+
+/* ===================== Nube (Supabase) ===================== */
+const SUPA_URL='https://uodnyyqqmcfayddlngjc.supabase.co';
+const SUPA_KEY='sb_publishable_KnW35XpodBsM3O-2AQCABQ_Nvudkyjt';
+const WORKER_URL_DEFAULT='https://rutasgt-usuarios.sdanilojuarez27.workers.dev'; // Worker para crear usuarios
+function workerUrl(){ return (DB._leer('ssn_worker','')||'').trim() || WORKER_URL_DEFAULT; }
+let sb=null, usuario=null, sincronizando=false, ultimaSync=DB._leer('ssn_ultimasync',null), syncTimer=null;
+
+function initSupa(){ try{ if(window.supabase && !sb){ sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}}); } }catch(e){} return sb; }
+
+async function cargarSesion(){ if(!initSupa()) return;
+  try{ const {data}=await sb.auth.getSession(); usuario=data.session?data.session.user:null;
+    sb.auth.onAuthStateChange(async (_e,s)=>{ usuario=s?s.user:null; await cargarPerfil(); render(); }); }catch(e){}
+}
+const DOM_RUTERO='ruteros.rutasgt.app'; // dominio interno para ruteros sin correo
+function aCorreo(txt){ txt=(txt||'').trim(); return txt.includes('@')?txt.toLowerCase():(txt.toLowerCase()+'@'+DOM_RUTERO); }
+async function entrar(){
+  if(!initSupa()){ toast('Sin internet para la nube'); return; }
+  const email=aCorreo(document.getElementById('logEmail').value);
+  const pass=document.getElementById('logPass').value||'';
+  if(!email.replace('@'+DOM_RUTERO,'')||!pass){ toast('Escriba usuario y contraseña'); return; }
+  toast('Entrando…');
+  const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+  if(error){ toast('⚠️ '+(error.message||'No se pudo entrar')); return; }
+  usuario=data.user; await cargarPerfil(); toast('✅ Bienvenido'); render(); sync(false);
+}
+async function registrar(){
+  if(!initSupa()){ toast('Sin internet para la nube'); return; }
+  const email=(document.getElementById('logEmail').value||'').trim();
+  const pass=document.getElementById('logPass').value||'';
+  if(!email||pass.length<6){ toast('Correo válido y contraseña de 6 o más'); return; }
+  toast('Creando cuenta…');
+  const {data,error}=await sb.auth.signUp({email,password:pass});
+  if(error){ toast('⚠️ '+(error.message||'No se pudo crear')); return; }
+  if(data.session){ usuario=data.user; await cargarPerfil(); toast('✅ Cuenta creada'); render(); sync(false); }
+  else { toast('Cuenta creada. Ahora toque Entrar.'); }
+}
+async function salir(){ if(sb){ try{ await sb.auth.signOut(); }catch(e){} } usuario=null; toast('Sesión cerrada'); render(); }
+
+function borrarNube(tabla,id){ try{ if(sb&&usuario&&navigator.onLine) sb.from(tabla).delete().eq('id',id); }catch(e){} }
+
+async function pushAll(uid){
+  const now=new Date().toISOString();
+  const emp=(miPerfil&&miPerfil.empresa_id)||null;
+  const ts=Object.values(DB.tiendas()).map(t=>({id:t.id,vendedor_id:uid,empresa_id:emp,nombre:t.nombre,duena:t.duena||null,telefono:t.telefono||null,creada:t.creada||now,actualizado:now}));
+  const rs=DB.rutas().map(r=>({id:r.id,vendedor_id:uid,empresa_id:emp,nombre:r.nombre||null,inicio:r.inicio||null,fin:r.fin||null,inicio_lat:(r.inicioLat==null?null:r.inicioLat),inicio_lng:(r.inicioLng==null?null:r.inicioLng),trail:r.trail||[],incidentes:r.incidentes||[],actualizado:now}));
+  const vs=[]; DB.rutas().forEach(r=>r.visitas.forEach(v=>vs.push({id:v.id,ruta_id:r.id,vendedor_id:uid,empresa_id:emp,tienda_id:v.tiendaId||null,nombre_tienda:v.nombreTienda||null,hora:v.hora||null,cantidad:Number(v.cantidad)||0,pedido:v.pedido||null,nota:v.nota||null,lat:(v.lat==null?null:v.lat),lng:(v.lng==null?null:v.lng),foto:v.foto||null,foto_cerrada:v.fotoCerrada||null})));
+  if(ts.length){ const {error}=await sb.from('tiendas').upsert(ts); if(error) throw error; }
+  if(rs.length){ const {error}=await sb.from('rutas').upsert(rs); if(error) throw error; }
+  if(vs.length){ const {error}=await sb.from('visitas').upsert(vs); if(error) throw error; }
+}
+async function pullAll(){
+  const [t,r,v]=await Promise.all([sb.from('tiendas').select('*'),sb.from('rutas').select('*'),sb.from('visitas').select('*')]);
+  if(t.error) throw t.error; if(r.error) throw r.error; if(v.error) throw v.error;
+  const mt={...DB.tiendas()}; t.data.forEach(x=>{ mt[x.id]={id:x.id,nombre:x.nombre,duena:x.duena||'',telefono:x.telefono||'',creada:x.creada}; }); DB.guardarTiendas(mt);
+  const porRuta={}; v.data.forEach(x=>{ (porRuta[x.ruta_id]=porRuta[x.ruta_id]||[]).push({id:x.id,tiendaId:x.tienda_id,nombreTienda:x.nombre_tienda,hora:x.hora,cantidad:Number(x.cantidad)||0,pedido:x.pedido,nota:x.nota||'',lat:x.lat,lng:x.lng,foto:x.foto,fotoCerrada:x.foto_cerrada}); });
+  const cloud={}; r.data.forEach(x=>{ cloud[x.id]={id:x.id,nombre:x.nombre,inicio:x.inicio,fin:x.fin,inicioLat:x.inicio_lat,inicioLng:x.inicio_lng,trail:x.trail||[],incidentes:x.incidentes||[],visitas:(porRuta[x.id]||[]).sort((a,b)=>new Date(a.hora)-new Date(b.hora))}; });
+  const activa=DB.rutaActiva(); const local={}; DB.rutas().forEach(r2=>local[r2.id]=r2);
+  const ids=new Set([...Object.keys(local),...Object.keys(cloud)]);
+  const merged=[...ids].map(idr=>{ if(idr===activa && local[idr]) return local[idr]; return cloud[idr]||local[idr]; });
+  merged.sort((a,b)=>new Date(a.inicio)-new Date(b.inicio));
+  DB.guardarRutas(merged);
+}
+async function sync(silencioso){
+  if(!initSupa()){ if(!silencioso) toast('Sin internet para la nube'); return; }
+  if(!navigator.onLine){ if(!silencioso) toast('Sin internet — se sincroniza al reconectar'); return; }
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){ if(!silencioso) toast('Entre a su cuenta para sincronizar'); return; }
+  if(!miPerfil) await cargarPerfil();
+  if(sincronizando) return; sincronizando=true; if(vista==='respaldo') render();
+  try{
+    if(esMonitor()){ monitorData.cargado=false; await monitorCargar(); }
+    else { await pushAll(session.user.id); await pullAll(); }
+    ultimaSync=Date.now(); DB._grabar('ssn_ultimasync',ultimaSync);
+    if(!silencioso) toast('✅ Sincronizado');
+  }catch(e){ if(!silencioso) toast('⚠️ No se pudo sincronizar'); }
+  sincronizando=false; if(vista==='respaldo'||vista==='inicio') render();
+}
+function syncDebounced(){ clearTimeout(syncTimer); syncTimer=setTimeout(()=>sync(true),3000); }
+
+function fmtHace(ms){ if(!ms) return 'nunca'; const m=Math.round((Date.now()-ms)/60000);
+  if(m<1) return 'hace un momento'; if(m<60) return `hace ${m} min`; const h=Math.floor(m/60);
+  if(h<24) return `hace ${h} h`; return 'hace '+Math.floor(h/24)+' días'; }
+
+function nombreMostrar(){ if(typeof miPerfil!=='undefined' && miPerfil && miPerfil.nombre) return miPerfil.nombre;
+  const e=(usuario&&usuario.email)||''; return e.replace('@'+DOM_RUTERO,''); }
+function cloudCardHTML(){
+  if(!window.supabase){
+    return `<div class="tarjeta"><div style="font-weight:800;font-size:16px;margin-bottom:4px">☁️ Nube</div>
+      <div style="font-size:13px;color:var(--gris)">No se pudo cargar la nube (sin internet). Conéctese para entrar y sincronizar; mientras tanto todo se guarda en el teléfono.</div></div>`;
+  }
+  if(!usuario){
+    return `<div class="tarjeta"><div style="font-weight:800;font-size:16px;margin-bottom:4px">☁️ Entrar a la nube</div>
+      <div style="font-size:13px;color:var(--gris);margin-bottom:12px">Entre con su cuenta para guardar sus rutas en la nube y verlas desde cualquier teléfono o la web.</div>
+      <div class="campo"><label>Correo o usuario</label><input id="logEmail" type="text" autocomplete="username" placeholder="su correo, o su usuario de rutero"></div>
+      <div class="campo"><label>Contraseña</label><input id="logPass" type="password" autocomplete="current-password" placeholder="••••••"></div>
+      <button class="btn verde" onclick="entrar()">Entrar</button></div>`;
+  }
+  return `<div class="tarjeta"><div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-weight:800;font-size:15px">☁️ Nube conectada</div>
+        <div style="font-size:12.5px;color:var(--gris);margin-top:2px">${esc(nombreMostrar())}</div></div>
+      <button class="btn gris" style="width:auto;padding:8px 12px;font-size:13px" onclick="salir()">Salir</button></div>
+    <div style="font-size:12.5px;color:var(--gris);margin:12px 0">Última sincronización: ${sincronizando?'sincronizando…':fmtHace(ultimaSync)}</div>
+    <button class="btn azul" onclick="sync(false)">🔄 Sincronizar ahora</button></div>`;
+}
+
+/* ===================== Perfil / Rol (multiempresa) ===================== */
+let miPerfil=null, miEmpresaNombre='';
+let monitorData={rutas:[],nombres:{},vend:[],cargando:false,cargado:false,error:false};
+let monFiltro='todos', monFecha='';
+function fechaClaveLocal(iso){ const d=new Date(iso); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+async function cargarPerfil(){
+  if(!sb||!usuario){ miPerfil=null; miEmpresaNombre=''; return; }
+  try{
+    const {data}=await sb.from('perfiles').select('*').eq('id',usuario.id).maybeSingle(); miPerfil=data||null;
+    miEmpresaNombre='';
+    if(miPerfil&&miPerfil.empresa_id){
+      const e=await sb.from('empresas').select('nombre').eq('id',miPerfil.empresa_id).maybeSingle();
+      if(e.data&&e.data.nombre) miEmpresaNombre=e.data.nombre;
+    }
+  }catch(e){ miPerfil=null; }
+}
+function esMonitor(){ return !!(miPerfil && (miPerfil.rol==='supervisor'||miPerfil.rol==='admin')); }
+
+async function monitorCargar(){
+  if(!sb||!esMonitor()){ return; }
+  monitorData.cargando=true; monitorData.error=false; if(vista==='monitoreo') render();
+  try{
+    const [p,r,v]=await Promise.all([
+      sb.from('perfiles').select('id,nombre,empresa_id,rol'),
+      sb.from('rutas').select('*'),
+      sb.from('visitas').select('*')
+    ]);
+    const nombres={}; (p.data||[]).forEach(x=>nombres[x.id]=x.nombre||'(vendedor)');
+    // lista de ruteros (la supervisora ve solo los de su empresa; el admin ve todos)
+    let vend=(p.data||[]).filter(x=>x.rol==='rutero');
+    if(miPerfil.rol==='supervisor') vend=vend.filter(x=>x.empresa_id===miPerfil.empresa_id);
+    vend=vend.map(x=>({id:x.id,nombre:x.nombre||'(vendedor)'})).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+    const porRuta={}; (v.data||[]).forEach(x=>{ (porRuta[x.ruta_id]=porRuta[x.ruta_id]||[]).push({tiendaId:x.tienda_id,nombreTienda:x.nombre_tienda,hora:x.hora,cantidad:Number(x.cantidad)||0,pedido:x.pedido,nota:x.nota,lat:x.lat,lng:x.lng,foto:x.foto,fotoCerrada:x.foto_cerrada}); });
+    const rutas=(r.data||[]).map(x=>({id:x.id,vendedor_id:x.vendedor_id,nombre:x.nombre,inicio:x.inicio,fin:x.fin,inicioLat:x.inicio_lat,inicioLng:x.inicio_lng,trail:x.trail||[],incidentes:x.incidentes||[],visitas:(porRuta[x.id]||[]).sort((a,b)=>new Date(a.hora)-new Date(b.hora))}));
+    rutas.sort((a,b)=>new Date(b.inicio)-new Date(a.inicio));
+    monitorData={rutas,nombres,vend,cargando:false,cargado:true,error:false};
+  }catch(e){ monitorData={...monitorData,cargando:false,cargado:true,error:true}; }
+  if(vista==='monitoreo') render();
+}
+function filaMonitor(r,activa){
+  const tot=r.visitas.reduce((s,v)=>s+(Number(v.cantidad)||0),0);
+  const nom=monitorData.nombres[r.vendedor_id]||'Vendedor';
+  const alerta=(r.incidentes&&r.incidentes.length)?' ⚠️':'';
+  return `<div class="fila toca" onclick="ir('monDet',{rid:'${r.id}'})">
+    <div class="num">${activa?'🟢':'🛣️'}</div>
+    <div class="cuerpo"><div class="t">${esc(nom)}${alerta}</div>
+      <div class="s">${fechaCorta(r.inicio)} · ${r.visitas.length} tiendas · ${hhmm(r.inicio)}${r.fin?'–'+hhmm(r.fin):''}</div></div>
+    <div class="lado"><div class="hora">Q ${Math.round(tot)}</div></div><span class="chev">›</span></div>`;
+}
+function puntoActual(r){
+  const t=(r.trail||[]); if(t.length){ const p=t[t.length-1]; if(p&&p.lat!=null) return {lat:p.lat,lng:p.lng}; }
+  const vs=(r.visitas||[]).filter(x=>x.lat&&x.lng); if(vs.length){ const p=vs[vs.length-1]; return {lat:p.lat,lng:p.lng}; }
+  if(r.inicioLat!=null) return {lat:r.inicioLat,lng:r.inicioLng};
+  return null;
+}
+function mapaFlota(activas){
+  const pts=[]; activas.forEach((r,i)=>{ const p=puntoActual(r); if(p) pts.push({lat:p.lat,lng:p.lng,nombre:monitorData.nombres[r.vendedor_id]||'Vendedor',n:pts.length+1,rid:r.id}); });
+  if(!pts.length) return `<div class="tarjeta vacio" style="margin-bottom:0"><span class="ic">🛰️</span>Nadie está en ruta en este momento.<br>Cuando un vendedor inicie su ruta, aparece aquí en el mapa.</div>`;
+  let minLat=Infinity,maxLat=-Infinity,minLng=Infinity,maxLng=-Infinity;
+  pts.forEach(p=>{minLat=Math.min(minLat,p.lat);maxLat=Math.max(maxLat,p.lat);minLng=Math.min(minLng,p.lng);maxLng=Math.max(maxLng,p.lng);});
+  const W=300,H=220,pad=30; let sLat=maxLat-minLat,sLng=maxLng-minLng; if(sLat<1e-6)sLat=1e-6; if(sLng<1e-6)sLng=1e-6;
+  const e2=Math.max(sLat,sLng/Math.cos(((minLat+maxLat)/2)*Math.PI/180)); const cx=(minLng+maxLng)/2, cy=(minLat+maxLat)/2;
+  const px=p=>[pad+((p.lng-cx)/e2/1.3+0.5)*(W-2*pad), pad+(0.5-(p.lat-cy)/e2)*(H-2*pad)];
+  let svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  pts.forEach(p=>{ const [x,y]=px(p);
+    svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="#16A34A" stroke="#fff" stroke-width="2"/>
+      <text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">${p.n}</text>`; });
+  svg+=`</svg>`;
+  let ley=`<div class="tarjeta" style="padding:4px 14px">`;
+  pts.forEach(p=>{ ley+=`<div class="fila toca" onclick="ir('monDet',{rid:'${p.rid}'})"><div class="num" style="background:#DCFCE7;color:#15803D">${p.n}</div><div class="cuerpo"><div class="t">${esc(p.nombre)}</div><div class="s">🟢 En ruta — toque para ver su recorrido</div></div><span class="chev">›</span></div>`; });
+  ley+=`</div>`;
+  const url=pts.length>=2?('https://www.google.com/maps/dir/'+pts.slice(0,10).map(p=>p.lat+','+p.lng).join('/')):('https://www.google.com/maps?q='+pts[0].lat+','+pts[0].lng);
+  return `<div class="mapa-caja">${svg}</div>${ley}<a class="btn azul" href="${url}" target="_blank">🗺️ Ver a todos en Google Maps</a>`;
+}
+function vMonitoreo(){
+  if(!esMonitor()){ setTimeout(()=>irNav('inicio'),0); return ''; }
+  if(!monitorData.cargado && !monitorData.cargando){ monitorCargar(); }
+  let h=`<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 6px">
+    <div style="font-size:13px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.5px">📡 Monitoreo</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn gris" style="width:auto;padding:8px 12px;font-size:13px" onclick="ir('usuarios')">👤 Usuarios</button>
+      <button class="btn gris" style="width:auto;padding:8px 10px;font-size:13px" onclick="monitorData.cargado=false;render()">🔄</button></div></div>`;
+  if(monitorData.cargando){ h+=`<div class="tarjeta vacio">Cargando…</div>`; return h; }
+  if(monitorData.error){ h+=`<div class="tarjeta vacio"><span class="ic">📡</span>No se pudo cargar. Revise su internet y toque 🔄.</div>`; return h; }
+
+  // Selector: Todos + cada vendedor
+  const chip=(id,txt)=>`<button onclick="monFiltro='${id}';render()" style="flex:0 0 auto;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;${monFiltro===id?'background:var(--sol);color:#fff;border:1.5px solid var(--sol)':'background:#fff;color:var(--tinta);border:1.5px solid var(--linea)'}">${esc(txt)}</button>`;
+  h+=`<div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px">`+chip('todos','📍 Todos');
+  (monitorData.vend||[]).forEach(v=>h+=chip(v.id,v.nombre));
+  h+=`</div>`;
+
+  let rutas=monitorData.rutas||[];
+  if(monFiltro!=='todos') rutas=rutas.filter(r=>r.vendedor_id===monFiltro);
+  const activas=rutas.filter(r=>!r.fin), term=rutas.filter(r=>r.fin);
+
+  if(monFiltro==='todos'){
+    h+=`<div class="seccion-tit">Dónde andan ahora (${activas.length} en ruta)</div>`+mapaFlota(activas);
+  } else if(activas.length){
+    h+=`<div class="seccion-tit">En ruta ahora</div><div class="tarjeta" style="padding:4px 14px">`;
+    activas.forEach(r=>h+=filaMonitor(r,true)); h+=`</div>`;
+  }
+
+  h+=`<div class="seccion-tit">Rutas ${monFiltro==='todos'?'recientes':'de este vendedor'}</div>`;
+  h+=`<div style="display:flex;gap:8px;align-items:center;margin:0 2px 10px">
+      <input type="date" value="${monFecha}" onchange="monFecha=this.value;render()" style="flex:1;border:1.5px solid var(--linea);border-radius:10px;padding:11px;font-size:14px;font-family:inherit;background:#fff">
+      ${monFecha?`<button class="btn gris" style="width:auto;padding:11px 12px;font-size:13px" onclick="monFecha='';render()">Ver todas</button>`:''}</div>`;
+  const termF = monFecha? term.filter(r=>fechaClaveLocal(r.inicio)===monFecha) : term;
+  h+=`<div class="tarjeta" style="padding:4px 14px">`;
+  if(termF.length) termF.slice(0,60).forEach(r=>h+=filaMonitor(r,false));
+  else h+=`<div class="vacio" style="padding:14px">${monFecha?'No hubo rutas ese día.':((monitorData.vend||[]).length?'Sin rutas terminadas.':'Aún no hay ruteros. Créelos en 👤 Usuarios.')}</div>`;
+  h+=`</div>`;
+  return h;
+}
+function vMonDet(){
+  const r=(monitorData.rutas||[]).find(x=>x.id===ctx.rid);
+  if(!r){ setTimeout(()=>irNav('monitoreo'),0); return ''; }
+  const nom=monitorData.nombres[r.vendedor_id]||'Vendedor';
+  const tot=r.visitas.reduce((s,v)=>s+(Number(v.cantidad)||0),0);
+  let h=`<div class="tarjeta">
+    <div style="font-size:12px;color:var(--gris);font-weight:700;text-transform:uppercase;letter-spacing:.4px">${r.fin?'Ruta terminada':'🟢 En ruta ahora'}</div>
+    <div style="font-size:19px;font-weight:800;margin:4px 0">${esc(nom)}</div>
+    <div style="font-size:13.5px;color:var(--gris)">${fechaLarga(r.inicio)}</div>
+    <div style="font-size:13.5px;color:var(--gris);margin-top:4px">🕐 ${hhmm(r.inicio)} ${r.fin?'– '+hhmm(r.fin):''} · ⏱️ ${duracion(r.inicio,r.fin)}</div></div>`;
+  h+=`<div class="seccion-tit">Recorrido del vendedor</div>`+mapaRecorrido(r)+bloqueIncidentes(r);
+  h+=`<div class="nums" style="margin-top:14px"><div class="n"><div class="v">${r.visitas.length}</div><div class="l">Tiendas</div></div><div class="n"><div class="v">${tot}</div><div class="l">Total Q</div></div></div>`;
+  h+=`<div class="seccion-tit">Paradas</div><div class="tarjeta" style="padding:4px 14px">`;
+  if(!r.visitas.length) h+=`<div class="vacio" style="padding:14px">Sin check-ins.</div>`;
+  else r.visitas.forEach((v,i)=>{ const mapa=(v.lat&&v.lng)?`<a class="link-mapa" href="https://www.google.com/maps?q=${v.lat},${v.lng}" target="_blank">📍 mapa</a>`:'';
+    const np=(v.pedido&&v.pedido.length)||0;
+    h+=`<div class="fila"><div class="num">${i+1}</div><div class="cuerpo"><div class="t">${esc(v.nombreTienda)}</div><div class="s">Total: <b>Q ${(Number(v.cantidad)||0).toFixed(2)}</b>${np?' · '+np+' prod.':''}${v.nota?' · '+esc(v.nota):''} ${mapa}</div></div><div class="lado"><div class="hora">${hhmm(v.hora)}</div></div></div>`;
+    if(np||v.foto||(Number(v.cantidad)||0)>0) h+=`<div style="padding:0 4px 10px"><button class="btn gris" style="width:auto;font-size:13px;padding:9px 12px" onclick="imprimirMon('${r.id}',${i})">🖨️ Imprimir pedido</button></div>`;
+    h+=fotosHTML(v); });
+  h+=`</div>`;
+  return h;
+}
+
+/* ===================== Usuarios (crear supervisores / ruteros) ===================== */
+let usuariosData={lista:[],cargando:false,cargado:false,error:false};
+async function cargarUsuarios(){
+  if(!sb||!esMonitor()) return;
+  usuariosData.cargando=true; if(vista==='usuarios') render();
+  try{
+    const {data,error}=await sb.from('perfiles').select('id,nombre,rol,empresa_id');
+    if(error) throw error;
+    let lista=data||[];
+    if(miPerfil.rol==='supervisor') lista=lista.filter(p=>p.empresa_id===miPerfil.empresa_id);
+    usuariosData={lista,cargando:false,cargado:true,error:false};
+  }catch(e){ usuariosData={...usuariosData,cargando:false,cargado:true,error:true}; }
+  if(vista==='usuarios') render();
+}
+function guardarWorkerUrl(){ DB._grabar('ssn_worker',(document.getElementById('cfgWorker').value||'').trim()); toast('✅ Dirección guardada'); render(); }
+async function crearUsuario(tipo){
+  const url=workerUrl(); if(!url){ toast('Configure la dirección del servidor'); return; }
+  const nombre=(document.getElementById('uNombre').value||'').trim();
+  const pass=document.getElementById('uPass').value||'';
+  if(pass.length<6){ toast('La contraseña debe tener 6 o más'); return; }
+  let payload;
+  if(tipo==='supervisor'){
+    const email=(document.getElementById('uEmail').value||'').trim();
+    const empresa=((document.getElementById('uEmpresa')||{}).value||'').trim();
+    if(!email){ toast('Ponga el correo'); return; }
+    if(!empresa){ toast('Ponga el nombre de la empresa'); return; }
+    payload={email,password:pass,nombre,empresa_nombre:empresa};
+  } else {
+    const usuario=((document.getElementById('uUsuario')||{}).value||'').trim().toLowerCase();
+    if(!/^[a-z0-9._-]{3,}$/.test(usuario)){ toast('Usuario: 3 o más letras/números, sin espacios'); return; }
+    payload={usuario,password:pass,nombre:nombre||usuario};
+  }
+  const {data:{session}}=await sb.auth.getSession(); if(!session){ toast('Entre primero'); return; }
+  toast('Creando…');
+  try{
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify(payload)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){ toast('⚠️ '+(j.error||'No se pudo crear')); return; }
+    toast('✅ '+(tipo==='supervisor'?'Supervisor':'Rutero')+' creado');
+    ['uNombre','uEmail','uPass','uEmpresa','uUsuario'].forEach(i=>{const el=document.getElementById(i); if(el) el.value='';});
+    usuariosData.cargado=false; cargarUsuarios();
+  }catch(e){ toast('⚠️ No se pudo conectar al servidor'); }
+}
+function vUsuarios(){
+  if(!esMonitor()){ setTimeout(()=>irNav('inicio'),0); return ''; }
+  if(!usuariosData.cargado && !usuariosData.cargando) cargarUsuarios();
+  const admin=miPerfil.rol==='admin'; const url=workerUrl();
+  let h=`<div class="seccion-tit">👤 Usuarios</div>`;
+  h+=`<div class="tarjeta">
+    <div class="campo"><label>⚙️ Dirección del servidor (Worker)</label>
+      <input id="cfgWorker" value="${esc(DB._leer('ssn_worker','')||'')}" placeholder="https://...workers.dev"></div>
+    <button class="btn gris" onclick="guardarWorkerUrl()">Guardar dirección</button></div>`;
+  if(!url){ h+=`<div class="tarjeta vacio" style="margin-bottom:0"><span class="ic">🔧</span>Ponga la dirección del Worker arriba para poder crear usuarios.</div>`; }
+  else {
+    if(admin){
+      h+=`<div class="tarjeta">
+        <div style="font-weight:800;font-size:16px;margin-bottom:4px">➕ Crear supervisor</div>
+        <div style="font-size:12.5px;color:var(--gris);margin-bottom:12px">Cada supervisor maneja su propia empresa.</div>
+        <div class="campo"><label>Nombre</label><input id="uNombre" placeholder="Ej. Juan Pérez" autocomplete="off"></div>
+        <div class="campo"><label>Nombre de la empresa</label><input id="uEmpresa" placeholder="Ej. Distribuidora X" autocomplete="off"></div>
+        <div class="campo"><label>Correo</label><input id="uEmail" type="email" inputmode="email" placeholder="correo@ejemplo.com" autocomplete="off"></div>
+        <div class="campo"><label>Contraseña</label><input id="uPass" placeholder="mínimo 6" autocomplete="off"></div>
+        <button class="btn verde" onclick="crearUsuario('supervisor')">Crear supervisor</button></div>`;
+    } else {
+      h+=`<div class="tarjeta">
+        <div style="font-weight:800;font-size:16px;margin-bottom:4px">➕ Crear rutero</div>
+        <div style="font-size:12.5px;color:var(--gris);margin-bottom:12px">El rutero entra solo con <b>usuario y contraseña</b> (no necesita correo).</div>
+        <div class="campo"><label>Nombre (para mostrar)</label><input id="uNombre" placeholder="Ej. Juan Pérez" autocomplete="off"></div>
+        <div class="campo"><label>Usuario (lo que escribe para entrar)</label><input id="uUsuario" placeholder="Ej. juan01 — sin espacios" autocomplete="off"></div>
+        <div class="campo"><label>Contraseña</label><input id="uPass" placeholder="mínimo 6" autocomplete="off"></div>
+        <button class="btn verde" onclick="crearUsuario('rutero')">Crear rutero</button></div>`;
+    }
+  }
+  h+=`<div class="seccion-tit">Cuentas</div>`;
+  if(usuariosData.cargando){ h+=`<div class="tarjeta vacio">Cargando…</div>`; }
+  else if(usuariosData.error){ h+=`<div class="tarjeta vacio">No se pudo cargar.</div>`; }
+  else if(!usuariosData.lista.length){ h+=`<div class="tarjeta vacio">Sin usuarios todavía.</div>`; }
+  else { h+=`<div class="tarjeta" style="padding:4px 14px">`;
+    usuariosData.lista.forEach(p=>{ const ic=p.rol==='admin'?'👑':(p.rol==='supervisor'?'🧑‍💼':'🛵');
+      h+=`<div class="fila"><div class="num">${ic}</div><div class="cuerpo"><div class="t">${esc(p.nombre||'(sin nombre)')}</div><div class="s">${esc(p.rol)}</div></div></div>`; });
+    h+=`</div>`; }
+  return h;
+}
+
+/* ===================== Arranque ===================== */
+cargarSesion().then(async ()=>{ await cargarPerfil(); if(usuario) sync(true); render(); });
+window.addEventListener('online', ()=>{ if(usuario) sync(true); });
+if(DB.rutaActiva()){
+  revisarCorte();            // ¿hubo apagón/corte mientras la app estuvo cerrada?
+  iniciarSeguimiento(false); // reanuda grabación del recorrido
+  latido();                  // nuevo signo de vida
+}
+// signo de vida cada 30 s mientras la app esté abierta y con ruta activa
+setInterval(()=>{ if(DB.rutaActiva() && document.visibilityState==='visible') latido(); }, 30000);
+// sincronización automática cada 3 minutos (sube rutas / refresca el monitoreo)
+setInterval(()=>{ if(usuario && navigator.onLine && document.visibilityState==='visible') sync(true); }, 180000);
+// al salir de la app, guarda último latido; al volver, revisa si hubo corte
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){ latido(); }
+  else { revisarCorte(); if(DB.rutaActiva()) iniciarSeguimiento(false); render(); }
+});
+render();
+</script>
+</body>
+</html>
