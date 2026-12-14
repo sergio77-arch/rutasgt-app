@@ -1,7 +1,11 @@
 {
-  "appId": "com.coinosa.rutas",
+  "appId": "com.rutasgt.app",
   "appName": "RUTASGT",
   "webDir": "www",
+  "server": {
+    "url": "https://rutasgt.sdanilojuarez27.workers.dev",
+    "cleartext": false
+  },
   "plugins": {
     "BackgroundGeolocation": {}
   }
